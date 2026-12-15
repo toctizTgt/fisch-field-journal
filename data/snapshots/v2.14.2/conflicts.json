@@ -1,0 +1,196 @@
+[
+  {
+    "conflict_id": "CF-01",
+    "entity": "Oppressor",
+    "field": "availability_state",
+    "source_a": {
+      "label": "Template:Fishing_Rod_Table & BloxGuidesGG",
+      "value": "✓ / Yes (2026-12-12)",
+      "date": "2026-12-12",
+      "url": "https://fischipedia.org/wiki/Template:Fishing_Rod_Table"
+    },
+    "source_b": {
+      "label": "fischipedia.org/wiki/Oppressor & v2.12.0 15-day countdown",
+      "value": "No longer obtainable (2026-12-12 17:51 UTC)",
+      "date": "2026-12-12T17:51:00Z",
+      "url": "https://fischipedia.org/wiki/Oppressor"
+    },
+    "impact_analysis": "Secondary tables lag behind post-v2.14.0 UMV closure.",
+    "resolution_rule": "Prefer newer detail page timestamp -> assign UNOBTAINABLE (exclude from 159 active) and retain conflict notice.",
+    "resolved_display_value": "UNOBTAINABLE",
+    "evidence_ids": [
+      "EV-WIKI-OPPRESSOR",
+      "EV-WIKI-TABLE",
+      "EV-BLOXGUIDES"
+    ]
+  },
+  {
+    "conflict_id": "CF-02",
+    "entity": "System Active Rod Count",
+    "field": "active_obtainable_count",
+    "source_a": {
+      "label": "FischDB & BloxGuidesGG",
+      "value": "FischDB: 280 currently obtainable; BloxGuidesGG: 169 Yes",
+      "date": "2026-12-15"
+    },
+    "source_b": {
+      "label": "Official Fisch Wiki (9-state audit)",
+      "value": "285 total; 173 category; 159 Active (0 verified live rotation)",
+      "date": "2026-12-15",
+      "url": "https://fischipedia.org/wiki/Fishing_Rods"
+    },
+    "impact_analysis": "Aggregators count Developer/Creator/Merch/Unverified Rotation items as obtainable.",
+    "resolution_rule": "Reject FischDB; exclude 10 Rotation/Admin/Nutcracker (CONFLICTED) and 5 Merch/Editor/Tester (OWNED_ONLY) from 101+ counter.",
+    "resolved_display_value": "159 Active / 285 Total",
+    "evidence_ids": [
+      "EV-WIKI-RODS",
+      "EV-WIKI-CAT-OBTAINABLE",
+      "EV-BLOXGUIDES"
+    ]
+  },
+  {
+    "conflict_id": "CF-03",
+    "entity": "Fischmas 3 Version & New Rod Count",
+    "field": "version_and_rod_count",
+    "source_a": {
+      "label": "robloxguides.org",
+      "value": "v2.12.1 & counts 4 or 6 rods",
+      "date": "2026-12-13",
+      "url": "https://robloxguides.org/fisch-rods.html"
+    },
+    "source_b": {
+      "label": "Official Fisch Wiki /2.14",
+      "value": "v2.14.0-v2.14.2; 7 rods + 2 Harpoon Guns + 1 Spear (v2.12.1 was Dec 1 Advent)",
+      "date": "2026-12-14",
+      "url": "https://fischipedia.org/wiki/2.14"
+    },
+    "impact_analysis": "Mislabels patch version and mixes non-rod weapons into rod totals.",
+    "resolution_rule": "Pin v2.14.0-v2.14.2 and 7 Fischmas 3 rods; exclude non-rod weapons.",
+    "resolved_display_value": "v2.14.2 (7 Fischmas 3 rods; 4 non-rod weapons excluded)",
+    "evidence_ids": [
+      "EV-WIKI-214",
+      "EV-WIKI-212",
+      "EV-ROBLOXGUIDES"
+    ]
+  },
+  {
+    "conflict_id": "CF-04",
+    "entity": "Holiday Enchant",
+    "field": "mutation_probability",
+    "source_a": {
+      "label": "fischipedia.org/wiki/Holiday & robloxguides.org",
+      "value": "10% Holiday + 10% Holly (20% total)",
+      "date": "2026-12-14",
+      "url": "https://fischipedia.org/wiki/2.14"
+    },
+    "source_b": {
+      "label": "beebom.com",
+      "value": "20% Holiday + 20% Holly (40% total)",
+      "date": "2026-12-14",
+      "url": "https://beebom.com/fischmas-3-enchant-relics-in-fisch/"
+    },
+    "impact_analysis": "Doubles expected Holiday/Holly mutation revenue if Beebom rate is assumed.",
+    "resolution_rule": "Keep CONFLICTED badge in Build Lab; use conservative 10%/10% official wiki rates in economic expectations.",
+    "resolved_display_value": "10% Holiday + 10% Holly (CONFLICTED vs 20%/20%)",
+    "evidence_ids": [
+      "EV-WIKI-214",
+      "EV-BEEBOM-RELICS"
+    ]
+  },
+  {
+    "conflict_id": "CF-05",
+    "entity": "Northstar Line",
+    "field": "purchase_location",
+    "source_a": {
+      "label": "fischipedia.org/wiki/Northstar_Line",
+      "value": "Tinsel Timberlands near tree (during Northstar Borealis)",
+      "date": "2026-12-14",
+      "url": "https://fischipedia.org/wiki/Northstar_Line"
+    },
+    "source_b": {
+      "label": "fischipedia.org/wiki/Santa's_Factory & Beebom",
+      "value": "GPS 17525, 141, -14298 at Snowfall Village / Winter Village",
+      "date": "2026-12-14"
+    },
+    "impact_analysis": "Players may look in the wrong Fischmas zone during limited Borealis weather.",
+    "resolution_rule": "Display both locations side-by-side on Rod Detail with CONFLICTED — VERIFY IN-GAME badge.",
+    "resolved_display_value": "Tinsel Timberlands vs Snowfall Village (GPS 17525, 141, -14298)",
+    "evidence_ids": [
+      "EV-WIKI-NORTHSTAR-LINE",
+      "EV-WIKI-FISCHMAS3"
+    ]
+  },
+  {
+    "conflict_id": "CF-06",
+    "entity": "Candy Cane-Clobber",
+    "field": "peppermints_cost",
+    "source_a": {
+      "label": "fischipedia.org/wiki/Santa's_Factory, Beebom, DroidFeats",
+      "value": "20,000 Peppermints",
+      "date": "2026-12-14",
+      "url": "https://beebom.com/fisch-candy-cane-clobber-rod/"
+    },
+    "source_b": {
+      "label": "r/FischRoblox community reports",
+      "value": "18,000 Peppermints (possible Winter Weekend Festival discount)",
+      "date": "2026-12-14"
+    },
+    "impact_analysis": "2,000 Peppermints variance depending on Winter Weekend shop discount.",
+    "resolution_rule": "Display 20,000 Peppermints as baseline with community note citing 18,000 discounted price.",
+    "resolved_display_value": "20,000 Peppermints (18,000 community note)",
+    "evidence_ids": [
+      "EV-GUIDE-CANDY-CLOBBER",
+      "EV-REDDIT-FISCHMAS"
+    ]
+  },
+  {
+    "conflict_id": "CF-07",
+    "entity": "Fabulous Rod & Wingripper",
+    "field": "progress_speed_classification",
+    "source_a": {
+      "label": "Individual Rod Detail Pages",
+      "value": "Fabulous +200% Forced PS; Wingripper Night +178% PS + 22% FPS",
+      "date": "2026-12-14",
+      "url": "https://fischipedia.org/wiki/Fabulous_Rod"
+    },
+    "source_b": {
+      "label": "fischipedia.org/wiki/Luring",
+      "value": "Fabulous +200% PS; Wingripper Night +222% PS",
+      "date": "2026-12-14",
+      "url": "https://fischipedia.org/wiki/Luring"
+    },
+    "impact_analysis": "Affects Boss Progress-Locked pierce modeling (+FPS vs +PS).",
+    "resolution_rule": "Prioritize more recently updated individual rod detail pages; attach minor conflict flag for Boss verification.",
+    "resolved_display_value": "Fabulous +200% FPS; Wingripper Night +178% PS + 22% FPS",
+    "evidence_ids": [
+      "EV-WIKI-FABULOUS",
+      "EV-WIKI-WINGRIPPER",
+      "EV-WIKI-LURING"
+    ]
+  },
+  {
+    "conflict_id": "CF-08",
+    "entity": "Santa Quest Chain & Workshops",
+    "field": "quest_count_and_workshop_order",
+    "source_a": {
+      "label": "fischipedia.org/wiki/Santa",
+      "value": "17 quests (Q15=Wishkeeper, Q16 Winter Village=Wish Ticket, Q17 Northstar Castle=Rudolph)",
+      "date": "2026-12-14",
+      "url": "https://fischipedia.org/wiki/Santa"
+    },
+    "source_b": {
+      "label": "Beebom & DroidFeats",
+      "value": "Calls chain 14 parts; instructs Northstar Castle first then Winter Village",
+      "date": "2026-12-13",
+      "url": "https://beebom.com/fisch-wish-ticket/"
+    },
+    "impact_analysis": "Players following guide numbering may miss Rudolph or Wish Ticket.",
+    "resolution_rule": "Present full 17-quest official wiki sequence and explicitly instruct visiting both workshops.",
+    "resolved_display_value": "17 official quests; visit both Winter Village & Northstar Castle",
+    "evidence_ids": [
+      "EV-WIKI-SANTA",
+      "EV-BEEBOM-WISH",
+      "EV-DROIDFEATS-WISH"
+    ]
+  }
+]

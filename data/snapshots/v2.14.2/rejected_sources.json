@@ -1,0 +1,38 @@
+[
+  {
+    "source_id": "REJ-FISCHDB",
+    "name": "FischDB",
+    "url": "https://fischdb.com/rods",
+    "reason_code": "UNDATED_AND_FALSE_OBTAINABILITY",
+    "reason_detail": "No update timestamps; falsely marks all 280 rods (including Darkheart Developer Gift, Content Creator, Art Contest Paintbrush, Wiki Editor Pen Rod, and retired rods) as currently obtainable."
+  },
+  {
+    "source_id": "REJ-FISCHEPEDIA",
+    "name": "Fischepedia.com",
+    "url": "https://fischepedia.com/",
+    "reason_code": "UNREACHABLE_DOMAIN_AND_UNOFFICIAL",
+    "reason_detail": "Unreachable during audit; self-described fan-made Fandom archive, not equivalent to Official Fisch Wiki (fischipedia.org)."
+  },
+  {
+    "source_id": "REJ-FISCH-WIKI",
+    "name": "fisch.wiki (Old Snapshot)",
+    "url": "https://fisch.wiki/wiki/fishing-rods/",
+    "reason_code": "UNREACHABLE_DOMAIN_AND_STALE_2026_11",
+    "reason_detail": "Unreachable during audit; outdated 213-rod snapshot from 2026-11-09 predating v2.12 and v2.14."
+  },
+  {
+    "source_id": "REJ-FUNPAY",
+    "name": "Real-Money Trading / External Services (FunPay)",
+    "url": "https://funpay.com/en/lots/2932/",
+    "reason_code": "POLICY_6_5_VIOLATION",
+    "reason_detail": "Violates Policy 6.5 (real-money trading / external game services); strictly prohibited as evidence or acquisition advice.",
+    "policy_reference": "Policy 6.5"
+  },
+  {
+    "source_id": "REJ-THIRD-WISH-RUMOR",
+    "name": "Unsourced 'Third Wish / Cosmetic Wish' Rumors",
+    "url": "https://www.reddit.com/r/FischRoblox/",
+    "reason_code": "UNVERIFIED_SPECULATION",
+    "reason_detail": "Unconfirmed community speculation on r/FischRoblox; excluded from Santa's Wish Planner ticket math."
+  }
+]

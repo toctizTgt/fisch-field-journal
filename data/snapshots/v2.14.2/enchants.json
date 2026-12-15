@@ -1,0 +1,518 @@
+{
+  "version": "2.14.2",
+  "freeze_iso": "2026-12-15T08:45:00+07:00",
+  "keeperbound_system": {
+    "unlock_version": "1.83",
+    "keeper_level_required": 4,
+    "sovereign_count": 9,
+    "affix_pillars": [
+      "Twisted Pillar",
+      "Quest Pillar",
+      "Limited Pillar"
+    ],
+    "companion_synergy": "Relic Construct halves Keeperbound energy drain and doubles Enchant/Exalted/Sovereign Relic catch rates"
+  },
+  "enchants": [
+    {
+      "enchant_id": "starforged_spirit",
+      "name": "Starforged Spirit",
+      "slot_type": "SOVEREIGN_TIER_3",
+      "relic_source": "Enchant + Exalted + Cosmic + Sovereign Relic",
+      "effects": {
+        "resilience": 15,
+        "forced_progress_speed": 5,
+        "weight_pct": 65,
+        "summary": "+15% Res, +5% Forced PS, +65% Fish Weight"
+      },
+      "conflicts_or_warnings": [
+        "Masterline Rod hits 2.25x base weight cap (v2.03)"
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "magnitude_might",
+      "name": "Magnitude Might",
+      "slot_type": "SOVEREIGN_TIER_2",
+      "relic_source": "Enchant + Exalted + Sovereign Relic",
+      "effects": {
+        "weight_pct": 25,
+        "control": 0.25,
+        "resilience": 35,
+        "summary": "+25% Weight, +0.25 Control, +35% Res"
+      },
+      "conflicts_or_warnings": [
+        "Tryhard Rod caps Control at -0.13",
+        "Halibut Harpoon & Oppressor cap Control at 0.15"
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "propensity_spirit",
+      "name": "Propensity Spirit",
+      "slot_type": "SOVEREIGN_TIER_3",
+      "relic_source": "Enchant + Exalted + Cosmic + Sovereign Relic",
+      "effects": {
+        "summary": "+15% freeze, +15% PB3 dup (Sovereign 8.5x), slash 35%/0.8s (+5% Prog, 0.2s stun)"
+      },
+      "conflicts_or_warnings": [
+        "On Tryhard Rod: external slashes deal only 25% progress and cannot stun"
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "swift_might",
+      "name": "Swift Might",
+      "slot_type": "SOVEREIGN_TIER_2",
+      "relic_source": "Enchant + Exalted + Sovereign Relic",
+      "effects": {
+        "lure_speed": 55,
+        "progress_speed": 50,
+        "forced_progress_speed": 10,
+        "summary": "+55% Lure, +50% PS, +10% FPS"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "immortal_might",
+      "name": "Immortal Might",
+      "slot_type": "SOVEREIGN_TIER_3",
+      "relic_source": "Enchant + Exalted + Cosmic + Sovereign Relic",
+      "effects": {
+        "luck": 90,
+        "lure_speed": 30,
+        "progress_speed": 35,
+        "summary": "+90% Luck, +30% Lure, +35% PS"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "menacing_spirit",
+      "name": "Menacing Spirit",
+      "slot_type": "SOVEREIGN_TIER_3",
+      "relic_source": "Enchant + Exalted + Cosmic + Sovereign Relic",
+      "effects": {
+        "disturbance": 7,
+        "progress_speed": 20,
+        "summary": "+7 Disturbance, +20% PS, 30%/move +6% slash"
+      },
+      "conflicts_or_warnings": [
+        "On Tryhard Rod: external slashes deal 25% progress and cannot stun"
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "steady",
+      "name": "Steady",
+      "slot_type": "SOVEREIGN_TIER_1",
+      "relic_source": "Enchant + Sovereign Relic",
+      "effects": {
+        "resilience": 25,
+        "control": 0.1,
+        "progress_speed": 25,
+        "summary": "+25% Res, +0.10 Control, +25% PS"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "glimmering_crown",
+      "name": "Glimmering Crown",
+      "slot_type": "SOVEREIGN_TIER_1",
+      "relic_source": "Enchant + Sovereign Relic",
+      "effects": {
+        "shiny_pct": 10,
+        "sparkling_pct": 10,
+        "summary": "+10% Shiny/Sparkling, +20% all Mutation chance"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "stonewake_crown",
+      "name": "Stonewake Crown",
+      "slot_type": "SOVEREIGN_TIER_1",
+      "relic_source": "Enchant + Sovereign Relic",
+      "effects": {
+        "resilience": 35,
+        "weight_pct": 20,
+        "summary": "+35% Res, +20% Weight, 100% freeze 1s (4s CD)"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "sanctified",
+      "name": "Sanctified",
+      "slot_type": "AFFIX_QUEST_PILLAR",
+      "relic_source": "Quest Pillar (Song of the Deep)",
+      "effects": {
+        "progress_speed": 10,
+        "true_progress_speed": 10,
+        "summary": "+10% PS + +10% True PS"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "twisted",
+      "name": "Twisted",
+      "slot_type": "AFFIX_TWISTED_PILLAR",
+      "relic_source": "Twisted Relic",
+      "effects": {
+        "progress_speed": "NOT_PUBLISHED",
+        "forced_progress_speed": "NOT_PUBLISHED",
+        "true_progress_speed": "NOT_PUBLISHED",
+        "summary": "Increases PS/TPS/FPS; exact numeric values NOT_PUBLISHED in snapshot"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "NOT_APPLICABLE_OR_UNKNOWN",
+      "confidence_grade": "D",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "crested",
+      "name": "Crested",
+      "slot_type": "AFFIX_TWISTED_PILLAR",
+      "relic_source": "Crested Relic",
+      "effects": {
+        "control": "NOT_PUBLISHED",
+        "progress_speed": "NOT_PUBLISHED",
+        "summary": "Slows fish & boosts Control/PS; exact numeric values NOT_PUBLISHED in snapshot"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "NOT_APPLICABLE_OR_UNKNOWN",
+      "confidence_grade": "D",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "empyrean",
+      "name": "Empyrean",
+      "slot_type": "PRIMARY",
+      "relic_source": "Empyrean Relic",
+      "effects": {
+        "forced_progress_speed": 10,
+        "true_progress_speed": 10,
+        "progress_speed": 30,
+        "summary": "+10% FPS, +10% TPS, +30% PS + slash + dup"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "blessed_song",
+      "name": "Blessed Song",
+      "slot_type": "PRIMARY",
+      "relic_source": "Song of the Deep Relic",
+      "effects": {
+        "true_progress_speed": 20,
+        "progress_speed": 20,
+        "summary": "+20% TPS, +20% PS (revised v1.78.2)"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "sea_overlord",
+      "name": "Sea Overlord",
+      "slot_type": "EXALTED_PRIMARY",
+      "relic_source": "Exalted Relic",
+      "effects": {
+        "weight_pct": 40,
+        "summary": "+40% Fish Weight"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "sea_prince",
+      "name": "Sea Prince",
+      "slot_type": "COSMIC_SECONDARY",
+      "relic_source": "Cosmic Relic",
+      "effects": {
+        "weight_pct": 15,
+        "summary": "+15% Fish Weight"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "clever",
+      "name": "Clever",
+      "slot_type": "PRIMARY",
+      "relic_source": "Enchant Relic",
+      "effects": {
+        "xp_multiplier": 2.25,
+        "summary": "2.25x XP"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "wise",
+      "name": "Wise",
+      "slot_type": "COSMIC_SECONDARY",
+      "relic_source": "Cosmic Relic (v1.44)",
+      "effects": {
+        "xp_multiplier": "UNKNOWN",
+        "summary": "Cosmic XP secondary (v1.44); exact % multiplier UNKNOWN"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "NOT_APPLICABLE_OR_UNKNOWN",
+      "confidence_grade": "D",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "overclocked",
+      "name": "Overclocked",
+      "slot_type": "COSMIC_SECONDARY",
+      "relic_source": "Cosmic Relic (v1.44)",
+      "effects": {
+        "forced_progress_speed": 5,
+        "summary": "Partial verified +5% FPS/PS; full stats UNKNOWN"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "UNVERIFIED_COMMUNITY_EST",
+      "confidence_grade": "C",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "holiday",
+      "name": "Holiday",
+      "slot_type": "LIMITED_PRIMARY",
+      "relic_source": "Holiday Relic",
+      "effects": {
+        "agility_pct": 40,
+        "weight_pct": 40,
+        "summary": "+40% Agility, +40% Fish Size/Weight, Holly (6x) + Holiday (7x) [CF-04: 10%+10% wiki vs 20%+20% Beebom]"
+      },
+      "conflicts_or_warnings": [
+        "CF-04 rate conflict (10%/10% vs 20%/20%)",
+        "Santa's Wishkeeper +50% buff UNVERIFIED"
+      ],
+      "evidence_status": "CONFLICTED",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-214",
+        "EV-GUIDE-RELICS"
+      ],
+      "cost": "2,000 Peppermints",
+      "location": "Snowfall Village near Merchant (GPS 17288.6, 141.6, -14247.9)"
+    },
+    {
+      "enchant_id": "ribboned",
+      "name": "Ribboned",
+      "slot_type": "LIMITED_SECONDARY",
+      "relic_source": "Ribboned Relic",
+      "effects": {
+        "progress_speed": 10,
+        "summary": "+10% Progress Speed, 10% Ribboned (5.5x), 15% Share Catch"
+      },
+      "conflicts_or_warnings": [
+        "Santa's Wishkeeper +50% buff UNVERIFIED"
+      ],
+      "evidence_status": "VERIFIED_CROSS_SOURCE",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-214",
+        "EV-GUIDE-RELICS"
+      ],
+      "cost": "5,000 Peppermints",
+      "location": "Tinsel Timberlands across train station (after Spirit IV)"
+    },
+    {
+      "enchant_id": "northstar",
+      "name": "Northstar",
+      "slot_type": "LIMITED_PRIMARY",
+      "relic_source": "Northstar Relic",
+      "effects": {
+        "shiny_pct": 9,
+        "sparkling_pct": 9,
+        "summary": "+9% Shiny, +9% Sparkling, 10% fish dup, 10% Northstar (10x), occasional progress stars"
+      },
+      "conflicts_or_warnings": [
+        "Santa's Wishkeeper +50% buff UNVERIFIED"
+      ],
+      "evidence_status": "VERIFIED_CROSS_SOURCE",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-214",
+        "EV-GUIDE-RELICS"
+      ],
+      "cost": "10,000 Peppermints",
+      "location": "Top of giant Snow Village tree"
+    },
+    {
+      "enchant_id": "peppermint",
+      "name": "Peppermint",
+      "slot_type": "LIMITED_SECONDARY",
+      "relic_source": "Peppermint Relic",
+      "effects": {
+        "luck": 25,
+        "summary": "+25% Luck, 10% 5x mutation, 40%/move +1% slash"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_CROSS_SOURCE",
+      "confidence_grade": "C",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "spooky",
+      "name": "Spooky",
+      "slot_type": "LIMITED_PRIMARY",
+      "relic_source": "Spooky Relic",
+      "effects": {
+        "control": 0.1,
+        "summary": "+0.10 Control, 30%/move +3% slash"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_CROSS_SOURCE",
+      "confidence_grade": "C",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "beached",
+      "name": "Beached",
+      "slot_type": "LIMITED_SECONDARY",
+      "relic_source": "Beached Relic",
+      "effects": {
+        "progress_speed": 10,
+        "summary": "+10% PS + duplication"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_CROSS_SOURCE",
+      "confidence_grade": "C",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "tropical",
+      "name": "Tropical",
+      "slot_type": "LIMITED_SECONDARY",
+      "relic_source": "Tropical Relic",
+      "effects": {
+        "forced_progress_speed": 5,
+        "summary": "+5% FPS + slash"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_CROSS_SOURCE",
+      "confidence_grade": "C",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "grim",
+      "name": "Grim",
+      "slot_type": "LIMITED_SECONDARY",
+      "relic_source": "Grim Relic",
+      "effects": {
+        "summary": "Start Progress boost"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_CROSS_SOURCE",
+      "confidence_grade": "C",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    }
+  ]
+}

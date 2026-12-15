@@ -1,0 +1,709 @@
+[
+  {
+    "evidence_id": "EV-WIKI-214",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "2.14 - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/2.14",
+    "updated_at": "2026-12-14T23:16:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0-v2.14.2",
+    "supported_claims": [
+      "7 Fischmas 3 rods",
+      "14 mutations",
+      "3 enchants",
+      "Northstar Present nerf",
+      "Totem 15k",
+      "Boss Max Kg fix"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-212",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Version 2.12.1 - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Version_2.12.1",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v1.67-v2.14.0",
+    "supported_claims": [
+      "Black Fairy Control nerf 0.18->0.08",
+      "15d UMV & 21d Felina countdown",
+      "Advent Calendar"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-RODS",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Fishing Rods - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Fishing_Rods",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.2",
+    "supported_claims": [
+      "Total 285 rods",
+      "4 excluded non-rod weapons",
+      "Base stats"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-CAT-OBTAINABLE",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Category:Obtainable Fishing Rods",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Category:Obtainable_Fishing_Rods",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.2",
+    "supported_claims": [
+      "173 Obtainable category pages",
+      "159 reconciled active rods"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-TABLE",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Template:Fishing Rod Table",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Template:Fishing_Rod_Table",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.2",
+    "supported_claims": [
+      "Bulk rod table stats",
+      "No-Life Rod",
+      "Cinderstring"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-BLACK-FAIRY",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Black Fairy - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Black_Fairy",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "Black Fairy unobtainable v2.14.0",
+      "Control 0.08",
+      "Lure 188%",
+      "Soul Judgement & Souls"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-HALIBUT",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Halibut Harpoon - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Halibut_Harpoon",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "Halibut Harpoon retired",
+      "Control cap 0.15",
+      "Terminus Mastery"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-OPPRESSOR",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Oppressor - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Oppressor",
+    "updated_at": "2026-12-12T17:51:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "Oppressor no longer obtainable (CF-01)",
+      "Parry Shift",
+      "Control cap 0.15"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-DRED",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "D.R.E.D. - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/D.R.E.D.",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "D.R.E.D. closed v2.14.0",
+      "100% PB3 dup",
+      "Overdrive"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-SOULREAPER",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "SOULREAPER - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/SOULREAPER",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.2",
+    "supported_claims": [
+      "PB3 Spirit dup 3-6 catches",
+      "50% Tombstone",
+      "Paranormal 1.5x W"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-ASTRAEUS",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Astraeus Serenade - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Astraeus_Serenade",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.2",
+    "supported_claims": [
+      "Flurry of Stars",
+      "10% Instant Catch",
+      "Rivière Astrale Mastery"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-MASTERLINE",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Masterline Rod - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Masterline_Rod",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.03-v2.14.2",
+    "supported_claims": [
+      "2.25x base weight cap",
+      "Control 0.20",
+      "3-tier Mastery"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-FABULOUS",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Fabulous Rod - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Fabulous_Rod",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.2",
+    "supported_claims": [
+      "+200% Forced PS burst",
+      "49% Fabulous 9.6x"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-TRYHARD",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Tryhard Rod - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Tryhard_Rod",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.2",
+    "supported_claims": [
+      "999T Max Kg",
+      "Control cap -0.13",
+      "External slash 25% & no stun"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-SINGULARITY",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Rod of the Singularity - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Rod_of_the_Singularity",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.2",
+    "supported_claims": [
+      "+1%/s FPS",
+      "10% double / 25% triple Singularity"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-VERDANT",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Verdant Oath - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Verdant_Oath",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.2",
+    "supported_claims": [
+      "Locked Control 0.10",
+      "Fractured/Tryhard penalty immune",
+      "Split bar"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-WINGRIPPER",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Wingripper - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Wingripper",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.2",
+    "supported_claims": [
+      "Night +178% PS + 22% FPS (CF-07)",
+      "Locked -0.20 Control"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-KRAMPUS-KUTTER",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Krampus-Kutter - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Krampus-Kutter",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "Random per-cast rolls",
+      "1.48x weight EV",
+      "Nice/Naughty"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-NORTHSTAR-LINE",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Northstar Line - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Northstar_Line",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "Northstar 10x",
+      "Star drops",
+      "Location conflict CF-05"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-MILK",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Milk Rod - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Milk_Rod",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "Control 0.25",
+      "+30% Start Progress",
+      "Tradition quest"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-COOKIE",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Cookie Caster - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Cookie_Caster",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "25% Cookie 5x",
+      "500 Peppermints",
+      "200 kg cap"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-NUTCRACKER",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Nutcracker Caster - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Nutcracker_Caster",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.12.1",
+    "supported_claims": [
+      "Advent Day 5 passed",
+      "49 Robux catch-up",
+      "25% Nutty 5x"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-GIFTED",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Gifted - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Gifted",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.2",
+    "supported_claims": [
+      "Gift Rod Advent Day 25 (Dec 25, 2026)",
+      "Gifted 2.5x"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-MUTATIONS",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Mutations - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Mutations",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.2",
+    "supported_claims": [
+      "Mutually exclusive mutation rule",
+      "Priority trimming",
+      "Shiny/Sparkling 1.85x"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-ENCHANTING",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Enchanting - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Enchanting",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.2",
+    "supported_claims": [
+      "Primary/Exalted/Cosmic enchants",
+      "Clever 2.25x XP"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-SOVEREIGN",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Sovereign Relic - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Sovereign_Relic",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v1.83-v2.14.2",
+    "supported_claims": [
+      "9 Sovereign enchants",
+      "3 Affix Pillars",
+      "Keeper Lv 4"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-LURING",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Luring - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Luring",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.2",
+    "supported_claims": [
+      "Lure cap 99%",
+      "PS vs FPS vs TPS",
+      "CF-07"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-NONWISH",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Category:Non-wishable Rods",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Category:Non-wishable_Rods",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.2",
+    "supported_claims": [
+      "11 blacklisted non-wishable pages",
+      "Masterline Rod blacklisted"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-SANDBOX",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "User:Buildaroo/sandbox",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/User:Buildaroo/sandbox",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.2",
+    "supported_claims": [
+      "2025 Level-Lock precedent",
+      "Wishable candidate inventory"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-SANTA",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Santa - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Santa",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "17 Santa quests",
+      "Workshops Past I & II"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-FISCHMAS3",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Fischmas 3 - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Fischmas_3",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0-v2.14.2",
+    "supported_claims": [
+      "Event window Dec 12 - Jan 9 17:00 UTC"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-MIRACULOUS",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Miraculous - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Miraculous",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "12.25x multiplier",
+      "Priority 0"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-WONDERSTRUCK",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Wonderstruck - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Wonderstruck",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "8x multiplier",
+      "35% Wishkeeper"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-CANDIED",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Candied - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Candied",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "7.8x multiplier",
+      "25% base / 50% PC"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-NORTHSTARRY",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Northstarry - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Northstarry",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "12x multiplier",
+      "Priority 1"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-FROSTY-THE",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Frosty the - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Frosty_the",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "Exact spelling 'Frosty the'",
+      "5x multiplier"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-DISTRAUGHT",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Distraught - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Distraught",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "Dreambreaker 35% night / 25% day"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-178",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "1.78 - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/1.78",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v1.78.2",
+    "supported_claims": [
+      "True Progress Speed",
+      "Blessed Song revision",
+      "Rod Mastery"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-199",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Version 1.99.1.2 - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Version_1.99.1.2",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v1.99.1.2",
+    "supported_claims": [
+      "Passive-Block PB1-PB4",
+      "Requiem tap nerf"
+    ]
+  },
+  {
+    "evidence_id": "EV-BLOXGUIDES",
+    "tier": "TIER_3_AGGREGATOR",
+    "title": "BloxGuidesGG Fisch Rods",
+    "publisher": "BloxGuidesGG",
+    "url": "https://bloxguidesgg.com/games/fisch/wiki/rods",
+    "updated_at": "2026-12-12T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "Q4/2026",
+    "supported_claims": [
+      "Cross-check 280/169 seed",
+      "CF-01",
+      "CF-02"
+    ]
+  },
+  {
+    "evidence_id": "EV-ROBLOXGUIDES",
+    "tier": "TIER_3_AGGREGATOR",
+    "title": "Roblox Guides Fisch Rods",
+    "publisher": "RobloxGuides",
+    "url": "https://robloxguides.org/fisch-rods.html",
+    "updated_at": "2026-12-12T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "Q4/2026",
+    "supported_claims": [
+      "Wind Elemental stats",
+      "CF-03"
+    ]
+  },
+  {
+    "evidence_id": "EV-BEEBOM-WISH",
+    "tier": "TIER_3_AGGREGATOR",
+    "title": "How to Get Wish Ticket in Fisch",
+    "publisher": "Beebom",
+    "url": "https://beebom.com/fisch-wish-ticket/",
+    "updated_at": "2026-12-13T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "Wish Ticket guide",
+      "CF-08"
+    ]
+  },
+  {
+    "evidence_id": "EV-BEEBOM-RELICS",
+    "tier": "TIER_3_AGGREGATOR",
+    "title": "Fischmas 3 Enchant Relics in Fisch",
+    "publisher": "Beebom",
+    "url": "https://beebom.com/fischmas-3-enchant-relics-in-fisch/",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "CF-04 Holiday Relic 20%/20% claim"
+    ]
+  },
+  {
+    "evidence_id": "EV-DROIDFEATS-WISH",
+    "tier": "TIER_3_AGGREGATOR",
+    "title": "How to Get the Wish Ticket in Fisch",
+    "publisher": "DroidFeats",
+    "url": "https://droidfeats.com/how-to-get-the-wish-ticket-in-fisch-for-fischmas-2026/",
+    "updated_at": "2026-12-13T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "CF-08 workshop order"
+    ]
+  },
+  {
+    "evidence_id": "EV-GUIDE-WISHKEEPER",
+    "tier": "TIER_3_AGGREGATOR",
+    "title": "How to Get Santa's Wishkeeper Rod in Fisch",
+    "publisher": "games.gg",
+    "url": "https://games.gg/roblox/guides/how-to-get-santas-wishkeeper-rod-in-fisch/",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "Santa's Wishkeeper provisional stats",
+      "Unverified +50% Fischmas enchant claim"
+    ]
+  },
+  {
+    "evidence_id": "EV-GUIDE-CANDY-CLOBBER",
+    "tier": "TIER_3_AGGREGATOR",
+    "title": "How to Get Candy Cane Clobber Rod in Fisch",
+    "publisher": "Beebom",
+    "url": "https://beebom.com/fisch-candy-cane-clobber-rod/",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "Candy Cane-Clobber 30% Res & 20k price"
+    ]
+  },
+  {
+    "evidence_id": "EV-GUIDE-RELICS",
+    "tier": "TIER_3_AGGREGATOR",
+    "title": "How to get all Fischmas 3 Relics",
+    "publisher": "Pro Game Guides",
+    "url": "https://progameguides.com/roblox/how-to-get-all-fischmas-3-relics-holiday-ribboned-northstar/",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "Holiday, Ribboned, Northstar Relic locations"
+    ]
+  },
+  {
+    "evidence_id": "EV-YT-FISCHMAS3",
+    "tier": "TIER_4_COMMUNITY",
+    "title": "I Tested ALL 8 Fischmas 3 Rods!",
+    "publisher": "YouTube Community Test",
+    "url": "https://www.youtube.com/watch?v=5RNNdAqE6r4",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "Milk Rod video estimate stats"
+    ]
+  },
+  {
+    "evidence_id": "EV-REDDIT-FISCHMAS",
+    "tier": "TIER_4_COMMUNITY",
+    "title": "r/FischRoblox Fischmas 3 Threads",
+    "publisher": "Reddit r/FischRoblox",
+    "url": "https://www.reddit.com/r/FischRoblox/comments/1yjql17/lwk_the_update_is_better_then_fischfright/",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "Gumdrop 1/400 & 1/1000 drop rates",
+      "CF-06 18k note",
+      "Santa's Wish not yet live"
+    ]
+  }
+]

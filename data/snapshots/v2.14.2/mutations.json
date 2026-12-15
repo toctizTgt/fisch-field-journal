@@ -1,0 +1,700 @@
+{
+  "version": "2.14.2",
+  "freeze_iso": "2026-12-15T08:45:00+07:00",
+  "rules": {
+    "mutually_exclusive_mutations": true,
+    "excess_probability_trim_rule": "When sum(p) > 1.0, trim excess from lowest Priority first (ties broken by smaller multiplier)",
+    "attribute_formula": "E[Attr] = (1 + 0.85 * p_shiny) * (1 + 0.85 * p_sparkling), base p_0 = 0.01 each"
+  },
+  "attributes": [
+    {
+      "attribute_id": "shiny",
+      "name": "Shiny",
+      "multiplier": 1.85,
+      "base_probability": 0.01,
+      "stacks_multiplicatively": true,
+      "mutually_exclusive_with_mutations": false,
+      "evidence_status": "VERIFIED_PRIMARY",
+      "evidence_ids": [
+        "EV-WIKI-MUTATIONS"
+      ]
+    },
+    {
+      "attribute_id": "sparkling",
+      "name": "Sparkling",
+      "multiplier": 1.85,
+      "base_probability": 0.01,
+      "stacks_multiplicatively": true,
+      "mutually_exclusive_with_mutations": false,
+      "evidence_status": "VERIFIED_PRIMARY",
+      "evidence_ids": [
+        "EV-WIKI-MUTATIONS"
+      ]
+    }
+  ],
+  "mutations": [
+    {
+      "mutation_id": "miraculous",
+      "name": "Miraculous",
+      "exact_game_spelling": "Miraculous",
+      "multiplier": 12.25,
+      "priority": 0,
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "2.14.0",
+      "sources": [
+        {
+          "source_name": "Santa's Wishkeeper",
+          "probability": 0.1
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-MIRACULOUS"
+      ]
+    },
+    {
+      "mutation_id": "northstarry",
+      "name": "Northstarry",
+      "exact_game_spelling": "Northstarry",
+      "multiplier": 12.0,
+      "priority": 1,
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "2.14.0",
+      "sources": [
+        {
+          "source_name": "Northstar Borealis Weather",
+          "probability": 0.01
+        },
+        {
+          "source_name": "Rudolph",
+          "probability": 0.004,
+          "condition": "0.4% -> 0.7% max lv"
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-NORTHSTARRY"
+      ]
+    },
+    {
+      "mutation_id": "northstar",
+      "name": "Northstar",
+      "exact_game_spelling": "Northstar",
+      "multiplier": 10.0,
+      "priority": "UNKNOWN",
+      "appraisable": "UNKNOWN",
+      "mutually_exclusive": true,
+      "release_version": "2.14.0",
+      "sources": [
+        {
+          "source_name": "Northstar Line",
+          "probability": 0.25,
+          "condition": "+2%/star"
+        },
+        {
+          "source_name": "Northstar Bait",
+          "probability": 0.3
+        },
+        {
+          "source_name": "Northstar Enchant",
+          "probability": 0.1
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-NORTHSTAR-LINE"
+      ]
+    },
+    {
+      "mutation_id": "wonderstruck",
+      "name": "Wonderstruck",
+      "exact_game_spelling": "Wonderstruck",
+      "multiplier": 8.0,
+      "priority": "UNKNOWN",
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "2.14.0",
+      "sources": [
+        {
+          "source_name": "Santa's Wishkeeper",
+          "probability": 0.35
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-WONDERSTRUCK"
+      ]
+    },
+    {
+      "mutation_id": "candied",
+      "name": "Candied",
+      "exact_game_spelling": "Candied",
+      "multiplier": 7.8,
+      "priority": "UNKNOWN",
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "2.14.0",
+      "sources": [
+        {
+          "source_name": "Candy Cane-Clobber",
+          "probability": 0.25,
+          "condition": "50% on Perfect Cast"
+        },
+        {
+          "source_name": "Northstar Borealis",
+          "probability": 0.02
+        },
+        {
+          "source_name": "Rudolph",
+          "probability": 0.008
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-CANDIED"
+      ]
+    },
+    {
+      "mutation_id": "holiday",
+      "name": "Holiday",
+      "exact_game_spelling": "Holiday",
+      "multiplier": 7.0,
+      "priority": "UNKNOWN",
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "2.14.0",
+      "sources": [
+        {
+          "source_name": "Holiday Enchant",
+          "probability": 0.1,
+          "condition": "CONFLICTED: 10% wiki vs 20% Beebom (CF-04)"
+        },
+        {
+          "source_name": "Northstar Borealis",
+          "probability": 0.06
+        },
+        {
+          "source_name": "Rudolph",
+          "probability": 0.024
+        }
+      ],
+      "evidence_status": "CONFLICTED",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-214"
+      ]
+    },
+    {
+      "mutation_id": "snowman",
+      "name": "Snowman",
+      "exact_game_spelling": "Snowman",
+      "multiplier": 6.0,
+      "priority": "UNKNOWN",
+      "appraisable": "UNKNOWN",
+      "mutually_exclusive": true,
+      "release_version": "2.14.0",
+      "sources": [
+        {
+          "source_name": "Snowman Rod",
+          "probability": 0.25,
+          "condition": "100% when 8s Charge full"
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-214"
+      ]
+    },
+    {
+      "mutation_id": "ribboned",
+      "name": "Ribboned",
+      "exact_game_spelling": "Ribboned",
+      "multiplier": 5.5,
+      "priority": 0,
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "2.14.0",
+      "sources": [
+        {
+          "source_name": "Ribboned Enchant",
+          "probability": 0.1
+        },
+        {
+          "source_name": "Northstar Borealis",
+          "probability": 0.05
+        },
+        {
+          "source_name": "Rudolph",
+          "probability": 0.02
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-214"
+      ]
+    },
+    {
+      "mutation_id": "nice",
+      "name": "Nice",
+      "exact_game_spelling": "Nice",
+      "multiplier": 5.2,
+      "priority": "UNKNOWN",
+      "appraisable": "UNKNOWN",
+      "mutually_exclusive": true,
+      "release_version": "2.14.0",
+      "sources": [
+        {
+          "source_name": "Krampus-Kutter",
+          "probability": 0.25
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-KRAMPUS-KUTTER"
+      ]
+    },
+    {
+      "mutation_id": "frosty_the",
+      "name": "Frosty the",
+      "exact_game_spelling": "Frosty the",
+      "multiplier": 5.0,
+      "priority": "UNKNOWN",
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "2.14.0",
+      "sources": [
+        {
+          "source_name": "Northstar Borealis",
+          "probability": 0.05
+        },
+        {
+          "source_name": "Rudolph",
+          "probability": 0.02
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-FROSTY-THE"
+      ],
+      "notes": "Exact in-game spelling ends at 'Frosty the' with no trailing noun."
+    },
+    {
+      "mutation_id": "baubled",
+      "name": "Baubled",
+      "exact_game_spelling": "Baubled",
+      "multiplier": 5.0,
+      "priority": "UNKNOWN",
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "2.14.0",
+      "sources": [
+        {
+          "source_name": "Northstar Borealis",
+          "probability": 0.05
+        },
+        {
+          "source_name": "Rudolph",
+          "probability": 0.02
+        },
+        {
+          "source_name": "Ornament Launcher",
+          "probability": 0.25
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-214"
+      ]
+    },
+    {
+      "mutation_id": "cookie",
+      "name": "Cookie",
+      "exact_game_spelling": "Cookie",
+      "multiplier": 5.0,
+      "priority": 1,
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "2.14.0",
+      "sources": [
+        {
+          "source_name": "Cookie Caster",
+          "probability": 0.25
+        },
+        {
+          "source_name": "Northstar Borealis",
+          "probability": 0.03
+        },
+        {
+          "source_name": "Rudolph",
+          "probability": 0.012
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-COOKIE"
+      ]
+    },
+    {
+      "mutation_id": "icicled",
+      "name": "Icicled",
+      "exact_game_spelling": "Icicled",
+      "multiplier": 5.0,
+      "priority": "UNKNOWN",
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "2.14.0",
+      "sources": [
+        {
+          "source_name": "Northstar Borealis",
+          "probability": 0.03
+        },
+        {
+          "source_name": "Rudolph",
+          "probability": 0.012
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-214"
+      ]
+    },
+    {
+      "mutation_id": "naughty",
+      "name": "Naughty",
+      "exact_game_spelling": "Naughty",
+      "multiplier": 2.5,
+      "priority": "UNKNOWN",
+      "appraisable": "UNKNOWN",
+      "mutually_exclusive": true,
+      "release_version": "2.14.0",
+      "sources": [
+        {
+          "source_name": "Krampus-Kutter",
+          "probability": 0.25
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-KRAMPUS-KUTTER"
+      ]
+    },
+    {
+      "mutation_id": "holly",
+      "name": "Holly",
+      "exact_game_spelling": "Holly",
+      "multiplier": 6.0,
+      "priority": "UNKNOWN",
+      "appraisable": "UNKNOWN",
+      "mutually_exclusive": true,
+      "release_version": "2.12.1",
+      "sources": [
+        {
+          "source_name": "Holiday Enchant",
+          "probability": 0.1,
+          "condition": "CF-04: 10% wiki vs 20% Beebom"
+        },
+        {
+          "source_name": "Festive Baits",
+          "probability": 0.1
+        }
+      ],
+      "evidence_status": "VERIFIED_CROSS_SOURCE",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-212"
+      ]
+    },
+    {
+      "mutation_id": "nutty",
+      "name": "Nutty",
+      "exact_game_spelling": "Nutty",
+      "multiplier": 5.0,
+      "priority": "UNKNOWN",
+      "appraisable": "UNKNOWN",
+      "mutually_exclusive": true,
+      "release_version": "2.12.1",
+      "sources": [
+        {
+          "source_name": "Nutcracker Caster",
+          "probability": 0.25
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-NUTCRACKER"
+      ]
+    },
+    {
+      "mutation_id": "gifted",
+      "name": "Gifted",
+      "exact_game_spelling": "Gifted",
+      "multiplier": 2.5,
+      "priority": "UNKNOWN",
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "2.12.1",
+      "sources": [
+        {
+          "source_name": "Gift Rod",
+          "probability": 0.15,
+          "condition": "30% in Winter season"
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-GIFTED"
+      ]
+    },
+    {
+      "mutation_id": "ascended",
+      "name": "Ascended",
+      "exact_game_spelling": "Ascended",
+      "multiplier": 12.0,
+      "priority": "UNKNOWN",
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "2.03.0",
+      "sources": [
+        {
+          "source_name": "Masterline Rod",
+          "probability": 0.3
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-MASTERLINE"
+      ]
+    },
+    {
+      "mutation_id": "purgatorial",
+      "name": "Purgatorial",
+      "exact_game_spelling": "Purgatorial",
+      "multiplier": 11.2,
+      "priority": "UNKNOWN",
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "2.09.0",
+      "sources": [
+        {
+          "source_name": "Black Fairy",
+          "probability": 0.2
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-BLACK-FAIRY"
+      ]
+    },
+    {
+      "mutation_id": "oppressed",
+      "name": "Oppressed",
+      "exact_game_spelling": "Oppressed",
+      "multiplier": 11.2,
+      "priority": "UNKNOWN",
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "2.09.0",
+      "sources": [
+        {
+          "source_name": "Oppressor",
+          "probability": 0.2
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-OPPRESSOR"
+      ]
+    },
+    {
+      "mutation_id": "hadal",
+      "name": "Hadal",
+      "exact_game_spelling": "Hadal",
+      "multiplier": 11.0,
+      "priority": "UNKNOWN",
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "2.09.0",
+      "sources": [
+        {
+          "source_name": "Halibut Harpoon",
+          "probability": 0.2,
+          "condition": "+10% on PC respecting priority"
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-HALIBUT"
+      ]
+    },
+    {
+      "mutation_id": "singularity",
+      "name": "Singularity",
+      "exact_game_spelling": "Singularity",
+      "multiplier": 10.618,
+      "priority": "UNKNOWN",
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "2.00.0",
+      "sources": [
+        {
+          "source_name": "Rod of the Singularity",
+          "probability": 0.1854
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-SINGULARITY"
+      ]
+    },
+    {
+      "mutation_id": "tryhard",
+      "name": "Tryhard",
+      "exact_game_spelling": "Tryhard",
+      "multiplier": 10.0,
+      "priority": "UNKNOWN",
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "1.78.0",
+      "sources": [
+        {
+          "source_name": "Tryhard Rod",
+          "probability": 1.0
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-TRYHARD"
+      ]
+    },
+    {
+      "mutation_id": "astraeus",
+      "name": "Astraeus",
+      "exact_game_spelling": "Astraeus",
+      "multiplier": 9.6,
+      "priority": "UNKNOWN",
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "1.70.1",
+      "sources": [
+        {
+          "source_name": "Astraeus Serenade",
+          "probability": 0.18
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-ASTRAEUS"
+      ]
+    },
+    {
+      "mutation_id": "fabulous",
+      "name": "Fabulous",
+      "exact_game_spelling": "Fabulous",
+      "multiplier": 9.6,
+      "priority": "UNKNOWN",
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "1.90.0",
+      "sources": [
+        {
+          "source_name": "Fabulous Rod",
+          "probability": 0.49
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-FABULOUS"
+      ]
+    },
+    {
+      "mutation_id": "verdant",
+      "name": "Verdant",
+      "exact_game_spelling": "Verdant",
+      "multiplier": 9.5,
+      "priority": "UNKNOWN",
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "1.99.0",
+      "sources": [
+        {
+          "source_name": "Verdant Oath",
+          "probability": 1.0,
+          "condition": "100% on Perfect Catch"
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-VERDANT"
+      ]
+    },
+    {
+      "mutation_id": "reality_torn",
+      "name": "Reality-Torn",
+      "exact_game_spelling": "Reality-Torn",
+      "multiplier": 9.35,
+      "priority": "UNKNOWN",
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "2.11.0",
+      "sources": [
+        {
+          "source_name": "D.R.E.D.",
+          "probability": 0.25
+        }
+      ],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "A",
+      "evidence_ids": [
+        "EV-WIKI-DRED"
+      ]
+    },
+    {
+      "mutation_id": "distraught",
+      "name": "Distraught",
+      "exact_game_spelling": "Distraught",
+      "multiplier": 8.5,
+      "priority": "UNKNOWN",
+      "appraisable": false,
+      "mutually_exclusive": true,
+      "release_version": "2.14.0",
+      "sources": [
+        {
+          "source_name": "Dreambreaker",
+          "probability": 0.35,
+          "condition": "35% night / 25% day"
+        }
+      ],
+      "evidence_status": "VERIFIED_CROSS_SOURCE",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-DISTRAUGHT"
+      ]
+    }
+  ]
+}

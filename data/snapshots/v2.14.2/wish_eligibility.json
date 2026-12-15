@@ -1,0 +1,352 @@
+{
+  "version": "2.14.2",
+  "freeze_iso": "2026-12-15T08:45:00+07:00",
+  "event_status": "NOT_YET_LIVE_RULES_UNCONFIRMED",
+  "precedent_2025": {
+    "window": "2025-12-24 to 2025-12-27",
+    "free_wishes_per_account": 1,
+    "level_lock_precedent_applied": true
+  },
+  "blacklist": [
+    {
+      "rod_id": "masterline_rod",
+      "canonical_name": "Masterline Rod",
+      "category": "Permanent Endgame",
+      "current_state": "CONDITIONAL",
+      "wish_eligibility": "CONFIRMED_BLACKLISTED",
+      "evidence_grade": "A",
+      "reason": "In Category:Non-wishable Rods & 2026 official wiki exception"
+    },
+    {
+      "rod_id": "axe_of_rhoads",
+      "canonical_name": "Axe of Rhoads",
+      "category": "Removed Quest",
+      "current_state": "UNOBTAINABLE",
+      "wish_eligibility": "CONFIRMED_BLACKLISTED",
+      "evidence_grade": "A",
+      "reason": "Removed v1.59.1 (replaced by Noctone); in Category:Non-wishable Rods"
+    },
+    {
+      "rod_id": "scarlet_ravager",
+      "canonical_name": "Scarlet Ravager",
+      "category": "Merch Exclusive",
+      "current_state": "OWNED_ONLY",
+      "wish_eligibility": "CONFIRMED_BLACKLISTED",
+      "evidence_grade": "A",
+      "reason": "Real-money Merch exclusive; in Category:Non-wishable Rods"
+    },
+    {
+      "rod_id": "clickbait_caster",
+      "canonical_name": "Clickbait Caster",
+      "category": "Content Creator Exclusive",
+      "current_state": "UNOBTAINABLE",
+      "wish_eligibility": "CONFIRMED_BLACKLISTED",
+      "evidence_grade": "A",
+      "reason": "Creator exclusive in Category:Non-wishable Rods"
+    },
+    {
+      "rod_id": "fish_photographer",
+      "canonical_name": "Fish Photographer",
+      "category": "Content Creator Exclusive",
+      "current_state": "UNOBTAINABLE",
+      "wish_eligibility": "CONFIRMED_BLACKLISTED",
+      "evidence_grade": "A",
+      "reason": "Creator exclusive in Category:Non-wishable Rods"
+    },
+    {
+      "rod_id": "view_smasher",
+      "canonical_name": "View Smasher",
+      "category": "Content Creator Exclusive",
+      "current_state": "UNOBTAINABLE",
+      "wish_eligibility": "CONFIRMED_BLACKLISTED",
+      "evidence_grade": "A",
+      "reason": "Creator exclusive in Category:Non-wishable Rods"
+    },
+    {
+      "rod_id": "sovereign_doombringer",
+      "canonical_name": "Sovereign Doombringer",
+      "category": "Content Creator Exclusive",
+      "current_state": "UNOBTAINABLE",
+      "wish_eligibility": "CONFIRMED_BLACKLISTED",
+      "evidence_grade": "A",
+      "reason": "Creator exclusive in Category:Non-wishable Rods"
+    },
+    {
+      "rod_id": "paintbrush",
+      "canonical_name": "Paintbrush",
+      "category": "Art Contest Reward",
+      "current_state": "UNOBTAINABLE",
+      "wish_eligibility": "CONFIRMED_BLACKLISTED",
+      "evidence_grade": "A",
+      "reason": "Discord Art Contest prize in Category:Non-wishable Rods"
+    },
+    {
+      "rod_id": "pen_rod",
+      "canonical_name": "Pen Rod",
+      "category": "Wiki Editor Exclusive",
+      "current_state": "OWNED_ONLY",
+      "wish_eligibility": "CONFIRMED_BLACKLISTED",
+      "evidence_grade": "A",
+      "reason": "Wiki Editor exclusive in Category:Non-wishable Rods"
+    }
+  ],
+  "candidates": [
+    {
+      "rod_id": "halibut_harpoon",
+      "canonical_name": "Halibut Harpoon",
+      "current_state": "UNOBTAINABLE",
+      "wish_eligibility": "PROBABLE_ELIGIBLE",
+      "level_gate_2025": 1000,
+      "evidence_grade": "C",
+      "reason": "In User:Buildaroo/sandbox Wishable list; 2026 newly-retired rules unconfirmed"
+    },
+    {
+      "rod_id": "black_fairy",
+      "canonical_name": "Black Fairy",
+      "current_state": "UNOBTAINABLE",
+      "wish_eligibility": "PROBABLE_ELIGIBLE",
+      "level_gate_2025": 650,
+      "evidence_grade": "C",
+      "reason": "In sandbox Wishable list; closed v2.14.0"
+    },
+    {
+      "rod_id": "d_r_e_d",
+      "canonical_name": "D.R.E.D.",
+      "current_state": "UNOBTAINABLE",
+      "wish_eligibility": "PROBABLE_ELIGIBLE",
+      "level_gate_2025": "UNKNOWN",
+      "evidence_grade": "C",
+      "reason": "In sandbox Wishable list; closed v2.14.0"
+    },
+    {
+      "rod_id": "oppressor",
+      "canonical_name": "Oppressor",
+      "current_state": "UNOBTAINABLE",
+      "wish_eligibility": "PROBABLE_ELIGIBLE",
+      "level_gate_2025": "UNKNOWN",
+      "evidence_grade": "C",
+      "reason": "In sandbox Wishable list; closed v2.14.0"
+    },
+    {
+      "rod_id": "astralhook_rod",
+      "canonical_name": "Astralhook Rod",
+      "current_state": "UNOBTAINABLE",
+      "wish_eligibility": "PROBABLE_ELIGIBLE",
+      "level_gate_2025": 1000,
+      "evidence_grade": "C",
+      "reason": "Present in 2025 Wishable Level-Lock table (Lv 1000); 2026 rules unconfirmed"
+    },
+    {
+      "rod_id": "original_no_life_rod",
+      "canonical_name": "Original No-Life Rod",
+      "current_state": "CONFLICTED",
+      "wish_eligibility": "UNKNOWN_NOT_TESTED",
+      "level_gate_2025": "UNKNOWN",
+      "evidence_grade": "C",
+      "reason": "Appears in sandbox Wishable section; Admin event exclusive must be verified when live"
+    }
+  ],
+  "santa_npc": {
+    "name": "Santa",
+    "gps": "17321, 152, -14843",
+    "total_quests": 17,
+    "total_peppermints_gross": 6350,
+    "total_peppermints_net": 5350,
+    "quests": [
+      {
+        "quest_number": 1,
+        "title": "Trouble at the North Pole",
+        "objective": "Depart Northstar Express at Moosewood to North Pole",
+        "reward": "Progresses Santa chain"
+      },
+      {
+        "quest_number": 2,
+        "title": "Minor Issues",
+        "objective": "Initial North Pole assistance",
+        "reward": "Progresses Santa chain"
+      },
+      {
+        "quest_number": 3,
+        "title": "Large Living Foreign Object",
+        "objective": "Clear large obstacle task",
+        "reward": "Progresses Santa chain"
+      },
+      {
+        "quest_number": 4,
+        "title": "Fischmas Spirit I",
+        "objective": "Begin Fischmas Spirit sequence",
+        "reward": "Magical Snowglobe"
+      },
+      {
+        "quest_number": 5,
+        "title": "Fischmas Spirit II",
+        "objective": "Continue Fischmas Spirit sequence",
+        "reward": "Progresses Santa chain"
+      },
+      {
+        "quest_number": 6,
+        "title": "Fischmas Spirit III",
+        "objective": "Continue Fischmas Spirit sequence",
+        "reward": "Progresses Santa chain"
+      },
+      {
+        "quest_number": 7,
+        "title": "Fischmas Spirit IV",
+        "objective": "Unlock Tinsel Timberlands & present Holiday/Ribboned/Northstar Relics",
+        "reward": "Opens Tinsel Timberlands"
+      },
+      {
+        "quest_number": 8,
+        "title": "Fischmas Spirit V",
+        "objective": "Catch Northstar Shark, 10 Shiny Fischmas fish & assist Ornament Rush",
+        "reward": "Progresses Santa chain"
+      },
+      {
+        "quest_number": 9,
+        "title": "Down the Gift Chute",
+        "objective": "Catch Krampus Kraken (-85% Progress-Locked, PB2)",
+        "reward": "Progresses Santa chain"
+      },
+      {
+        "quest_number": 10,
+        "title": "Special Delivery",
+        "objective": "Deliver special Fischmas parcel",
+        "reward": "Progresses Santa chain"
+      },
+      {
+        "quest_number": 11,
+        "title": "A Small Problem",
+        "objective": "Gingerbread Town: submit 1,000 Peppermints + 3 Ginger Snapper + 3 Cinnamon Cod",
+        "reward": "Progresses Santa chain"
+      },
+      {
+        "quest_number": 12,
+        "title": "Some Assembly Required",
+        "objective": "Complete workshop assembly task",
+        "reward": "Progresses Santa chain"
+      },
+      {
+        "quest_number": 13,
+        "title": "Saving Fischmas",
+        "objective": "Complete pre-finale Santa milestone",
+        "reward": "Northstar Ticket"
+      },
+      {
+        "quest_number": 14,
+        "title": "Tradition",
+        "objective": "Complete Santa's Tradition quest",
+        "reward": "Milk Rod"
+      },
+      {
+        "quest_number": 15,
+        "title": "Chasing the Hollyfrost Serpent",
+        "objective": "Catch Hollyfrost Serpent (-90% PL) using a Fischmas rod at Northstar Castle -> Winter Village trail -> Santa",
+        "reward": "Santa's Wishkeeper + Santa's Savior title + 5,000 Peppermints"
+      },
+      {
+        "quest_number": 16,
+        "title": "Workshops Past I",
+        "objective": "Talk to Santa after Q15 -> Snowglobe to Winter Village -> enter workshop beside main tree",
+        "reward": "Wish Ticket (+1 Free Wish)"
+      },
+      {
+        "quest_number": 17,
+        "title": "Workshops Past II",
+        "objective": "Teleport to Northstar Castle -> check under bridge right of central tree",
+        "reward": "Companion: Rudolph the Reindeer"
+      }
+    ],
+    "workshops": [
+      {
+        "quest_number": 16,
+        "name": "Workshops Past I",
+        "location": "Winter Village (Fischmas 1 workshop beside main tree)",
+        "reward": "Wish Ticket (+1 Free Wish)"
+      },
+      {
+        "quest_number": 17,
+        "name": "Workshops Past II",
+        "location": "Northstar Castle (Fischmas 2 under bridge right of central tree)",
+        "reward": "Rudolph the Reindeer companion"
+      }
+    ]
+  },
+  "archetype_playbooks": [
+    {
+      "archetype_id": "arch_1_under_lv500_1000",
+      "name": "1. Under Lv 500 / Under Lv 1000",
+      "status_tag": "CONDITIONAL_PICK",
+      "core_picks": [
+        "Black Fairy (Lv 650)",
+        "D.R.E.D. (no Lv 1000 gate on wiki; 100% PB3 dup)"
+      ],
+      "wish_ticket_pick": "MiguRod (Lv 401 — usable before Lv 500) or Lullaby (Lv 500)",
+      "backup_picks": [
+        "Noiseform (if D.R.E.D. receives Lv 1000 lock in 2026)"
+      ],
+      "level_gate_notes": "Avoid picking Lv 1000 rods (Halibut Harpoon / Astraeus) if locked until Lv 1000 under 2025 Level-Lock precedent.",
+      "risk_notes": "2026 Level-Lock table not yet published."
+    },
+    {
+      "archetype_id": "arch_2_mobile_high_ping",
+      "name": "2. Mobile / High Ping",
+      "status_tag": "CONDITIONAL_PICK",
+      "core_picks": [
+        "Astraeus Serenade (Control 0.30 = 60% bar, 10% Instant Catch)",
+        "D.R.E.D. (Control 0.22 = 52% bar, Overdrive lock, 100% PB3 dup)"
+      ],
+      "wish_ticket_pick": "SOULREAPER (999.999% Lure, passive 0.5s slashes, no QTE needed)",
+      "backup_picks": [
+        "Polaris Serenade (Control 0.40 = 70% widest bar)"
+      ],
+      "level_gate_notes": "Requires Lv 1000 for Astraeus/SOULREAPER/Polaris.",
+      "risk_notes": "Exclude Oppressor (missed Parry stuns 2s & voids mutations) and Wingripper Night (-0.20 Control); watch Black Fairy QTE on touch."
+    },
+    {
+      "archetype_id": "arch_3a_hardcore_manual_pc",
+      "name": "3A. Hardcore Manual PC",
+      "status_tag": "CONDITIONAL_PICK",
+      "core_picks": [
+        "Halibut Harpoon (Exotic/Rare Bait + Harpoon Gun)",
+        "Black Fairy (highest model C$/h w/ Starforged + Soul Judgement +55%)"
+      ],
+      "wish_ticket_pick": "D.R.E.D. (100% PB3 dup role missing from Halibut/Black Fairy)",
+      "backup_picks": [
+        "Castbound (0.1s boss slashes)",
+        "Oppressor (highest skill ceiling)"
+      ],
+      "level_gate_notes": "Lv 1000 required for Halibut Harpoon.",
+      "risk_notes": "Maximizes irreplaceable retired power across three non-overlapping axes."
+    },
+    {
+      "archetype_id": "arch_3b_afk_24_7",
+      "name": "3B. AFK / Low-Input 24/7 (Policy 6.5 Compliant)",
+      "status_tag": "CONDITIONAL_PICK",
+      "core_picks": [
+        "Astraeus Serenade (60% bar, Instant Catch, zero penalties)",
+        "D.R.E.D. (52% bar, auto-lock, 100% PB3 dup)"
+      ],
+      "wish_ticket_pick": "SOULREAPER (0.5s passive slashes + Tombstone + PB3 dup)",
+      "backup_picks": [
+        "Polaris Serenade (70% bar, periodic Quiet fish)"
+      ],
+      "level_gate_notes": "Prioritizes wide Control bars (0.177-0.40) and zero line-snap/Parry traps.",
+      "risk_notes": "Avoids Oppressor and Requiem QTE/tap failure traps."
+    },
+    {
+      "archetype_id": "arch_4_anti_slop_aesthetics",
+      "name": "4. Anti-Slop Aesthetics + Practical Meta",
+      "status_tag": "CONDITIONAL_PICK",
+      "core_picks": [
+        "Black Fairy (9.2/10 Silent Hill 2 aesthetic + top C$)",
+        "Astraeus Serenade (9.3/10 Rivière Astrale & Space audio)"
+      ],
+      "wish_ticket_pick": "Halibut Harpoon (Boss & Harpoon Gun) or Lullaby (9.5/10 #1 Anti-Slop)",
+      "backup_picks": [
+        "Polaris Serenade (9.1/10) or permanent Dreambreaker (9.4/10) to save a ticket"
+      ],
+      "level_gate_notes": "Balances Gothic (Black Fairy), Celestial (Astraeus), and Boss (Halibut).",
+      "risk_notes": "Avoids rainbow/neon visual clutter that causes eye strain."
+    }
+  ]
+}

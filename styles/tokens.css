@@ -1,0 +1,51 @@
+:root {
+  /* Harbor Field Journal Color Tokens */
+  --ocean-ink: #102B3A;
+  --abyss: #0A1C29;
+  --harbor-teal: #187778;
+  --sea-glass: #78D6D0;
+  --foam: #EEF7F3;
+  --parchment: #F6F2E8;
+  --brass: #B58A42;
+  --coral: #D9785B;
+  --slate: #526874;
+
+  /* Typography */
+  --font-display: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Motion Timing (120-160ms, 160-220ms, 180-240ms) */
+  --motion-hover: 140ms;
+  --motion-panel: 190ms;
+  --motion-page: 210ms;
+  --ease-harbor: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.metric-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keyboard accessibility focus ring using Sea-glass (#78D6D0) */
+:focus-visible {
+  outline: 2px solid var(--sea-glass);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-hover: 0ms;
+    --motion-panel: 0ms;
+    --motion-page: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

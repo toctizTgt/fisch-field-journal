@@ -1,0 +1,58 @@
+import type { Metadata } from "next";
+import { Manrope, Inter, IBM_Plex_Mono } from "next/font/google";
+import "./globals.css";
+import { CompareTrayProvider } from "@/hooks/useCompareTray";
+import { AppShell } from "@/components/AppShell";
+import { loadRodsSnapshot } from "@/lib/data";
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-ibm-plex-mono",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Fisch Field Journal — v2.14.2 (Fischmas 3)",
+  description:
+    "Verified Roblox Fisch v2.14.2 (Fischmas 3) Harbor Field Journal: 285 documented rods, 159 reconciled active rods, non-double-counting economy & Build Lab.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const rods = loadRodsSnapshot();
+  const directory = rods.map((r) => ({
+    rod_id: r.rod_id,
+    canonical_name: r.canonical_name,
+  }));
+
+  return (
+    <html
+      lang="en"
+      className={`${manrope.variable} ${inter.variable} ${ibmPlexMono.variable}`}
+    >
+      <body className="min-h-screen bg-parchment text-ocean-ink antialiased">
+        <CompareTrayProvider>
+          <AppShell directory={directory}>{children}</AppShell>
+        </CompareTrayProvider>
+      </body>
+    </html>
+  );
+}

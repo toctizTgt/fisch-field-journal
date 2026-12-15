@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "../../styles/tokens.css";
+
+body {
+  background-color: var(--parchment);
+  color: var(--ocean-ink);
+  font-family: var(--font-sans);
+}

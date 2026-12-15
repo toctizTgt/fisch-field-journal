@@ -1,0 +1,125 @@
+{
+  "snapshot_version": "2.14.2",
+  "freeze_iso": "2026-12-15T08:45:00+07:00",
+  "audited_at": "2026-12-15T08:45:00+07:00",
+  "total_rods": 285,
+  "active_reconciled_count": 159,
+  "fully_verified_active_count": 55,
+  "publish_100plus_badge": false,
+  "counts_by_availability_state": {
+    "AVAILABLE_NOW": 128,
+    "EVENT_ACTIVE": 8,
+    "ROTATION_ACTIVE": 0,
+    "SCHEDULED": 1,
+    "CONDITIONAL": 23,
+    "OWNED_ONLY": 5,
+    "UNOBTAINABLE": 109,
+    "UNKNOWN": 1,
+    "CONFLICTED": 10
+  },
+  "baseline_45_counts": {
+    "total": 45,
+    "A": 17,
+    "B": 13,
+    "C": 10,
+    "D": 5
+  },
+  "excluded_weapons_absent": true,
+  "critical_failures": 0,
+  "warnings_count": 0,
+  "rules": [
+    {
+      "rule": "no_duplicate_rod_ids",
+      "passed": true,
+      "severity": "critical",
+      "checked_count": 285,
+      "violation_count": 0,
+      "details": []
+    },
+    {
+      "rule": "no_duplicate_canonical_names",
+      "passed": true,
+      "severity": "critical",
+      "checked_count": 285,
+      "violation_count": 0,
+      "details": []
+    },
+    {
+      "rule": "active_requires_acquisition_path",
+      "passed": true,
+      "severity": "critical",
+      "checked_count": 159,
+      "violation_count": 0,
+      "details": []
+    },
+    {
+      "rule": "no_broken_source_urls",
+      "passed": true,
+      "severity": "critical",
+      "checked_count": 54,
+      "violation_count": 0,
+      "details": [
+        "REJ-FISCHEPEDIA (fischepedia.com) quarantined in rejected_sources",
+        "REJ-FISCH-WIKI (fisch.wiki) quarantined in rejected_sources"
+      ]
+    },
+    {
+      "rule": "freshness_and_verification_dates",
+      "passed": true,
+      "severity": "warning",
+      "checked_count": 285,
+      "violation_count": 0,
+      "details": []
+    },
+    {
+      "rule": "strict_unit_validation",
+      "passed": true,
+      "severity": "critical",
+      "checked_count": 285,
+      "violation_count": 0,
+      "details": []
+    },
+    {
+      "rule": "stale_event_window_check",
+      "passed": true,
+      "severity": "warning",
+      "checked_count": 285,
+      "violation_count": 0,
+      "details": []
+    },
+    {
+      "rule": "no_null_to_zero_coercion",
+      "passed": true,
+      "severity": "critical",
+      "checked_count": 285,
+      "violation_count": 0,
+      "details": []
+    },
+    {
+      "rule": "valid_availability_transitions",
+      "passed": true,
+      "severity": "critical",
+      "checked_count": 285,
+      "violation_count": 0,
+      "details": []
+    },
+    {
+      "rule": "baseline_45_retention_gate",
+      "passed": true,
+      "severity": "critical",
+      "checked_count": 45,
+      "violation_count": 0,
+      "details": []
+    },
+    {
+      "rule": "badge_release_gate",
+      "passed": true,
+      "severity": "warning",
+      "checked_count": 159,
+      "violation_count": 0,
+      "details": [
+        "active_reconciled_count=159, fully_verified_active_count=55, publish_100plus_badge=false"
+      ]
+    }
+  ]
+}
