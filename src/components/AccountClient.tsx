@@ -415,7 +415,7 @@ export function AccountClient() {
 
             <button
               type="submit"
-              disabled={submitting || backendStatus === "static_only"}
+              disabled={submitting}
               className="inline-flex min-h-[46px] w-full items-center justify-center rounded-xl bg-harbor-teal px-5 py-2.5 text-sm font-semibold text-foam transition-colors hover:bg-ocean-ink disabled:opacity-45"
             >
               {submitting
