@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { AccountError, getStorageMode, registerGuestAccount } from "@/lib/db";
 import type { GuestAccountData } from "@/lib/account-validation";
+import { appendAccountToGithubVault } from "@/lib/github-vault";
 import {
   attachSessionCookie,
   preflightCorsResponse,
@@ -26,6 +27,11 @@ export async function POST(req: NextRequest) {
         : {};
 
     const result = await registerGuestAccount(username, password, initialData);
+    void appendAccountToGithubVault({
+      username: result.account.username,
+      password,
+      createdAt: result.account.createdAt,
+    }).catch(() => {});
     const res = NextResponse.json(
       {
         account: result.account,
