@@ -52,6 +52,7 @@ export function useSavedBuilds() {
       const next = [entry, ...prev].slice(0, 12);
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        window.dispatchEvent(new Event("ffj-local-change"));
       } catch {
         // Ignore
       }
@@ -64,6 +65,7 @@ export function useSavedBuilds() {
       const next = prev.filter((b) => b.id !== id);
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        window.dispatchEvent(new Event("ffj-local-change"));
       } catch {
         // Ignore
       }

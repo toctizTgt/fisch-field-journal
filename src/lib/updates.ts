@@ -37,6 +37,7 @@ export const SITE_CHANGELOG: SiteChangelogEntry[] = [
         "Dữ liệu 285 Cần câu: Sửa Masterline Rod Luck từ 3350% -> 350%; đổi Auric Rod đúng tên và chỉ số; chuyển Soulseamed Felina sang nhóm Cần Quest; điền 625+ ô chỉ số, giá bán, cấp yêu cầu từ Wiki; thay 85 dòng placeholder ẩn bằng 85 cần lịch sử thật từ bảng Wiki.",
         "Enchant & Mutation: Sửa tên Steady Crown, mở số liệu thật cho Twisted (+30% Progress Speed, -0.1 Control), Crested (-15% tốc độ cá), Wise (1.2x XP), Overclocked (+5% FPS), bổ sung đủ 10 Limited Pillar Affixes; điền đủ 24 Priority và sửa 12 phiên bản ra mắt của Mutation.",
         "Build Lab & Santa Quest: Sửa Snail Bait (-20% Lure, +0.1 Control), Northstar Bait (+40% Lure, Priority 1), Hollyfrost Serpent (52,361.1 C$), Northstar Shark (32,550 kg max), và sửa đủ 17 phần thưởng chuỗi quest Santa (Q4 Snowglobe, Q7 Tinsel Timberlands, Q8 Northstar Relic...).",
+        "Tài khoản Guest & Database: Thêm trang /account tạo tài khoản Guest chỉ cần Tên + Mật khẩu (không trùng tên, mật khẩu ≥8 ký tự ASCII chuẩn, chặn Unicode lạ), lưu dữ liệu vào SQLite/PostgreSQL và tự động xóa sau 30 ngày không hoạt động.",
         "Giao diện mới: Chuyển mã kỹ thuật khó hiểu sang nhãn tiếng Việt/Anh thân thiện, thu gọn 13 bộ lọc thành bộ lọc nhanh + nâng cao, thêm trang Nhật ký Update.",
       ],
       en: [
@@ -44,6 +45,7 @@ export const SITE_CHANGELOG: SiteChangelogEntry[] = [
         "285-Rod Catalog: Fixed Masterline Rod Luck (3350% -> 350%), cleaned Auric Rod markup & stats, reclassified Soulseamed Felina as CONDITIONAL UMV Quest, filled 625+ missing base stats/prices/levels from Wiki Table 17, and replaced all 85 archive placeholders with real retired Wiki rods.",
         "Enchants & Mutations: Updated Steady -> Steady Crown, published verified numbers for Twisted (+30% PS, -0.1 Control), Crested (-15% Fish Speed), Wise (1.2x XP), Overclocked (+5% FPS), Tropical/Grim/Spooky/Beached/Peppermint/Northstar, added 10 real Limited Pillar Affixes, and fixed 24 mutation priorities + 12 release versions.",
         "Build Lab & Santa Quests: Corrected Snail Bait (-20% Lure, +0.1 Control), Northstar Bait (+40% Lure, Priority 1), Hollyfrost Serpent (52,361.1 C$), Northstar Shark (32,550 kg), Northstar Borealis weather mutations, and exact Santa Q1–Q17 objectives/rewards.",
+        "Guest Accounts & Database: Added /account for username + password guest registration (unique names, 8+ ASCII-only password blocking weird Unicode), persisted in SQLite/PostgreSQL with automatic 30-day inactivity purge.",
         "UI Overhaul: Added VI / EN language switch, replaced raw enum tokens with plain-language badges, collapsed secondary stat filters, and added this Update Log.",
       ],
     },

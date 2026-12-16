@@ -3,6 +3,7 @@ import { Manrope, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { CompareTrayProvider } from "@/hooks/useCompareTray";
 import { LanguageProvider } from "@/hooks/useLanguage";
+import { AccountProvider } from "@/hooks/useAccount";
 import { AppShell } from "@/components/AppShell";
 import { loadRodsSnapshot } from "@/lib/data";
 
@@ -51,9 +52,11 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-parchment text-ocean-ink antialiased">
         <LanguageProvider>
-          <CompareTrayProvider>
-            <AppShell directory={directory}>{children}</AppShell>
-          </CompareTrayProvider>
+          <AccountProvider>
+            <CompareTrayProvider>
+              <AppShell directory={directory}>{children}</AppShell>
+            </CompareTrayProvider>
+          </AccountProvider>
         </LanguageProvider>
       </body>
     </html>

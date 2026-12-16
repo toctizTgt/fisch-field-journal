@@ -13,6 +13,7 @@ const MOBILE_ROUTES = [
   "/wish-planner",
   "/build-lab",
   "/updates",
+  "/account",
   "/research",
 ];
 

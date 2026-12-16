@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { SNAPSHOT_VERSION } from "@/lib/constants";
 import { useLanguage } from "@/hooks/useLanguage";
+import { useAccount } from "@/hooks/useAccount";
 import { LanguageToggle } from "./LanguageToggle";
 import {
   FloatingCompareTray,
@@ -21,6 +22,7 @@ export function AppShell({
   const pathname = usePathname();
   const router = useRouter();
   const { t } = useLanguage();
+  const { account } = useAccount();
   const [globalQuery, setGlobalQuery] = useState("");
   const [moreOpen, setMoreOpen] = useState(false);
 
@@ -32,6 +34,7 @@ export function AppShell({
     { href: "/compare", label: t("So sánh Cần", "Rod Compare"), shortLabel: t("So sánh", "Compare") },
     { href: "/rankings", label: t("Bảng xếp hạng", "Rankings"), shortLabel: t("Top 10", "Rankings") },
     { href: "/updates", label: t("Nhật ký Update", "Update Log"), shortLabel: "Update" },
+    { href: "/account", label: t("Tài khoản Guest", "Guest Account"), shortLabel: t("Tài khoản", "Account") },
     { href: "/research", label: t("Nguồn & QA", "Research & QA"), shortLabel: t("Nguồn", "Sources") },
   ];
 
@@ -120,7 +123,15 @@ export function AppShell({
               <Link href="/" className="font-display text-base font-bold text-foam">
                 Fisch Journal · v{SNAPSHOT_VERSION}
               </Link>
-              <LanguageToggle compact />
+              <div className="flex items-center gap-2">
+                <Link
+                  href="/account"
+                  className="rounded-lg border border-sea-glass/40 bg-ocean-ink px-2.5 py-1 text-xs font-semibold text-foam"
+                >
+                  {account ? account.username : t("Tạo Acc", "Account")}
+                </Link>
+                <LanguageToggle compact />
+              </div>
             </div>
 
             <form
@@ -152,7 +163,15 @@ export function AppShell({
               </button>
             </form>
 
-            <div className="hidden items-center gap-3 lg:flex">
+            <div className="hidden items-center gap-2.5 lg:flex">
+              <Link
+                href="/account"
+                className="rounded-lg border border-harbor-teal/35 bg-parchment px-3 py-1.5 text-xs font-semibold text-harbor-teal hover:bg-harbor-teal hover:text-foam"
+              >
+                {account
+                  ? `👤 ${account.username}`
+                  : t("Tạo Acc / Đăng nhập", "Guest Account")}
+              </Link>
               <Link
                 href="/updates"
                 className="rounded-lg border border-slate/25 bg-parchment px-3 py-1.5 text-xs font-semibold text-ocean-ink hover:border-harbor-teal"

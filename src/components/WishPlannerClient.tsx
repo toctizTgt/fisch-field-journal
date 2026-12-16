@@ -89,6 +89,7 @@ export function WishPlannerClient({
         : [...prev, qNum];
       try {
         window.localStorage.setItem(QUEST_STORAGE_KEY, JSON.stringify(next));
+        window.dispatchEvent(new Event("ffj-local-change"));
       } catch {
         // Ignore
       }
@@ -103,6 +104,7 @@ export function WishPlannerClient({
         : [...prev, rodId];
       try {
         window.localStorage.setItem(OWNED_STORAGE_KEY, JSON.stringify(next));
+        window.dispatchEvent(new Event("ffj-local-change"));
       } catch {
         // Ignore
       }

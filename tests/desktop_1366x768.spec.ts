@@ -12,6 +12,7 @@ const ALL_ROUTES = [
   "/wish-planner",
   "/build-lab",
   "/updates",
+  "/account",
   "/research",
 ];
 

@@ -42,6 +42,7 @@ export function usePlayerReadiness() {
             STORAGE_KEY,
             JSON.stringify({ profile: merged, enabled: nextEnabled })
           );
+          window.dispatchEvent(new Event("ffj-local-change"));
         } catch {
           // Ignore
         }
