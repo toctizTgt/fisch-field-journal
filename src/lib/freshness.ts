@@ -99,7 +99,12 @@ export function checkStaleEventWindows(
   for (const rod of rods) {
     for (const acq of rod.acquisitions) {
       if (!acq.window) continue;
-      if (rod.availability_state === "EVENT_ACTIVE" && acq.window.end_at) {
+      if (
+        (rod.availability_state === "EVENT_ACTIVE" ||
+          rod.availability_state === "CONDITIONAL" ||
+          rod.availability_state === "ROTATION_ACTIVE") &&
+        acq.window.end_at
+      ) {
         const endMs = Date.parse(acq.window.end_at);
         if (!Number.isNaN(endMs) && nowMs > endMs) {
           warnings.push({

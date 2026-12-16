@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { CompareTrayProvider } from "@/hooks/useCompareTray";
+import { LanguageProvider } from "@/hooks/useLanguage";
 import { AppShell } from "@/components/AppShell";
 import { loadRodsSnapshot } from "@/lib/data";
 
@@ -29,7 +30,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Fisch Field Journal — v2.14.2 (Fischmas 3)",
   description:
-    "Verified Roblox Fisch v2.14.2 (Fischmas 3) Harbor Field Journal: 285 documented rods, 159 reconciled active rods, non-double-counting economy & Build Lab.",
+    "Roblox Fisch v2.14.2 Field Journal: 285 Wiki-verified rods, Build Lab, Santa's Wish 2-slot planner, rankings, and update log (VI / EN).",
 };
 
 export default function RootLayout({
@@ -45,13 +46,15 @@ export default function RootLayout({
 
   return (
     <html
-      lang="en"
+      lang="vi"
       className={`${manrope.variable} ${inter.variable} ${ibmPlexMono.variable}`}
     >
       <body className="min-h-screen bg-parchment text-ocean-ink antialiased">
-        <CompareTrayProvider>
-          <AppShell directory={directory}>{children}</AppShell>
-        </CompareTrayProvider>
+        <LanguageProvider>
+          <CompareTrayProvider>
+            <AppShell directory={directory}>{children}</AppShell>
+          </CompareTrayProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

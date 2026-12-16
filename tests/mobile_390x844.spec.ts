@@ -12,6 +12,7 @@ const MOBILE_ROUTES = [
   "/rankings",
   "/wish-planner",
   "/build-lab",
+  "/updates",
   "/research",
 ];
 
@@ -52,32 +53,27 @@ test.describe("Mobile 390x844 E2E — Fisch Field Journal", () => {
   test("mobile filter drawer, UNKNOWN telemetry notice, and bottom More navigation work cleanly", async ({
     page,
   }) => {
-    // Verify UNKNOWN notice on unextracted Gift Rod
     await page.goto("/rods/gift_rod", { waitUntil: "networkidle" });
     await expect(
-      page.getByText(/Chưa có dữ liệu đủ tin cậy/)
+      page.getByText(/Chưa có dữ liệu đủ tin cậy|Missing verified telemetry/)
     ).toBeVisible();
 
-    // Verify slide-up filter drawer on /rods
     await page.goto("/rods", { waitUntil: "networkidle" });
-    await page.getByRole("button", { name: /Filters \(/ }).click();
-    await expect(
-      page.getByRole("dialog", { name: "Filter rods" })
-    ).toBeVisible();
-    await page.getByRole("button", { name: "EVENT_ACTIVE" }).click();
-    await page.getByRole("button", { name: /Done \(/ }).click();
+    await page.getByRole("button", { name: /Bộ lọc|Filters/i }).first().click();
+    await expect(page.getByRole("dialog", { name: "Filter rods" })).toBeVisible();
+    await page.getByRole("button", { name: /Sự kiện đang chạy|Event Active/i }).click();
+    await page.getByRole("button", { name: /Xong|Done/i }).click();
     await expect(page).toHaveURL(/state=EVENT_ACTIVE/);
 
-    // Verify Bottom Navigation "More" sheet opens and navigates to Build Lab
     const bottomNav = page.getByRole("navigation", {
-      name: "Mobile bottom navigation",
+      name: /Thanh điều hướng dưới|Mobile bottom navigation/i,
     });
-    await bottomNav.getByRole("button", { name: /More/ }).click();
+    await bottomNav.getByRole("button", { name: /Thêm|More/i }).click();
     const moreDialog = page.getByRole("dialog", {
-      name: "Additional journal sections",
+      name: /Chức năng khác|More sections/i,
     });
     await expect(moreDialog).toBeVisible();
-    await moreDialog.getByRole("link", { name: "Build Lab" }).click();
-    await expect(page).toHaveURL(/\/build-lab/);
+    await moreDialog.getByRole("link", { name: /Update Log|Nhật ký Update/i }).click();
+    await expect(page).toHaveURL(/\/updates/);
   });
 });

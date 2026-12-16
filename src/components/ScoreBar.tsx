@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export function ScoreBar({
   label,
@@ -13,12 +16,13 @@ export function ScoreBar({
   subtitle?: string;
   accent?: "teal" | "brass";
 }) {
+  const { t } = useLanguage();
   const hasScore = typeof score === "number" && Number.isFinite(score);
   const pct = hasScore ? Math.min(100, Math.max(0, (score / max) * 100)) : 0;
   const fillClass = accent === "brass" ? "bg-brass" : "bg-harbor-teal";
 
   return (
-    <div className="rounded-lg border border-slate/20 bg-foam p-3">
+    <div className="rounded-xl border border-slate/20 bg-foam p-3.5">
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-sm font-semibold text-ocean-ink">{label}</span>
         {hasScore ? (
@@ -26,8 +30,8 @@ export function ScoreBar({
             {score.toFixed(2).replace(/\.00$/, ".0")} / {max}
           </span>
         ) : (
-          <span className="font-mono text-xs text-slate">
-            Insufficient evidence
+          <span className="text-xs text-slate">
+            {t("Chưa đủ dữ liệu", "Not evaluated")}
           </span>
         )}
       </div>

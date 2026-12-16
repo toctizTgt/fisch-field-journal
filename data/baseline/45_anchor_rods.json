@@ -257,7 +257,7 @@
           "EV-WIKI-SANDBOX"
         ]
       },
-      "delta_summary": "Mastery skin Rivière Astrale (replaced Golden v1.96); Quiet fish 3x every 3m."
+      "delta_summary": "Mastery skin Rivi\u00e8re Astrale (replaced Golden v1.96); Quiet fish 3x every 3m."
     },
     {
       "rod_id": "polaris_serenade",
@@ -3034,7 +3034,7 @@
           "baseline_input_value": 1000
         },
         "luck": {
-          "value": 3350,
+          "value": 350,
           "unit": "%",
           "version": "2.14.2",
           "checked_at": "2026-12-15T08:45:00+07:00",
@@ -3043,7 +3043,7 @@
           "evidence_ids": [
             "EV-WIKI-MASTERLINE"
           ],
-          "baseline_input_value": 3350
+          "baseline_input_value": 350
         },
         "control": {
           "value": 0.2,
@@ -4680,7 +4680,7 @@
         },
         "caps": {
           "control_locked": 0.1,
-          "notes": "Control locked at 0.10 — immune to Fractured/Tryhard Control penalties; split green/brown bar"
+          "notes": "Control locked at 0.10 \u2014 immune to Fractured/Tryhard Control penalties; split green/brown bar"
         }
       },
       "mechanic_claims": [

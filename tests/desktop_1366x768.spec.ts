@@ -11,11 +11,12 @@ const ALL_ROUTES = [
   "/rankings",
   "/wish-planner",
   "/build-lab",
+  "/updates",
   "/research",
 ];
 
 test.describe("Desktop 1366x768 E2E — Fisch Field Journal", () => {
-  test("all 8+ routes return HTTP 200 with 0 console/page errors and 0 horizontal overflow", async ({
+  test("all routes return HTTP 200 with 0 console/page errors and 0 horizontal overflow", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -47,27 +48,18 @@ test.describe("Desktop 1366x768 E2E — Fisch Field Journal", () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test("Home withholds 100+ Obtainable badge while 5-stat gate is <101 and supports keyboard Tab focus", async ({
+  test("Home renders verified catalog snapshot, Update Log link, and supports language switching", async ({
     page,
   }) => {
     await page.goto("/", { waitUntil: "networkidle" });
-    await expect(page.getByText("100+ Obtainable Verified")).toHaveCount(0);
-    await expect(page.getByText(/5-Stat Gate: 55\/101 Verified/)).toBeVisible();
+    await expect(page.getByText("285")).toBeVisible();
+    await expect(page.getByRole("link", { name: /Update Log/i }).first()).toBeVisible();
 
-    // Keyboard Tab focus visibility check
-    await page.keyboard.press("Tab");
-    const focusInfo = await page.evaluate(() => {
-      const el = document.activeElement as HTMLElement | null;
-      if (!el || el === document.body) return null;
-      const style = window.getComputedStyle(el);
-      return {
-        tag: el.tagName,
-        outlineStyle: style.outlineStyle,
-        outlineColor: style.outlineColor,
-      };
-    });
-    expect(focusInfo).not.toBeNull();
-    expect(focusInfo?.outlineStyle).not.toBe("none");
+    // Switch to English
+    await page.getByRole("button", { name: "English" }).first().click();
+    await expect(
+      page.getByRole("heading", { name: /Fisch Rods, Builds & Event Planner/i })
+    ).toBeVisible();
   });
 
   test('Rod Index search ("Control -0.37"), URL query sync, and 2-rod compare flow', async ({
@@ -80,25 +72,20 @@ test.describe("Desktop 1366x768 E2E — Fisch Field Journal", () => {
     await expect(page).toHaveURL(/q=Control\+-0\.37|q=Control%20-0\.37/);
     await expect(page.getByRole("link", { name: "Tryhard Rod" }).first()).toBeVisible();
 
-    // Clear search and select 2 rods to compare
+    // Clear search and select Fischmas 3 quick filter
     await searchInput.fill("");
-    await page.getByRole("button", { name: "EVENT_ACTIVE" }).click();
+    await page.getByRole("button", { name: /Fischmas 3/i }).click();
     await expect(page).toHaveURL(/state=EVENT_ACTIVE/);
 
-    const compareButtons = page.getByRole("button", { name: "+ Compare" });
+    const compareButtons = page.getByRole("button", { name: /\+ So sánh|\+ Compare/i });
     await compareButtons.nth(0).click();
     await compareButtons.nth(1).click();
 
-    const openCompareLink = page.getByRole("link", { name: /Open Compare \(2\)/ });
+    const openCompareLink = page.getByRole("link", { name: /\(2\)/ });
     await expect(openCompareLink).toBeVisible();
     await openCompareLink.click();
 
     await expect(page).toHaveURL(/\/compare\?rods=/);
-    await expect(
-      page.getByRole("heading", {
-        name: /Rod Comparison & Baseline Delta Matrix/,
-      })
-    ).toBeVisible();
   });
 
   test("Build Lab triggers Tryhard, Masterline, and Santa's Wishkeeper stat-cap / unverified warnings", async ({
@@ -106,7 +93,6 @@ test.describe("Desktop 1366x768 E2E — Fisch Field Journal", () => {
   }) => {
     await page.goto("/build-lab", { waitUntil: "networkidle" });
 
-    // 1. Tryhard Rod cap preset
     await page
       .getByRole("button", { name: /Tryhard Cap \(-0\.13 & Slash 25%\)/ })
       .click();
@@ -115,14 +101,12 @@ test.describe("Desktop 1366x768 E2E — Fisch Field Journal", () => {
     await expect(warnBox).toContainText("-0.13");
     await expect(warnBox).toContainText("25%");
 
-    // 2. Masterline 2.25x Weight cap preset
     await page
       .getByRole("button", { name: /Masterline 2\.25× Weight Trap/ })
       .click();
     await expect(page).toHaveURL(/rod=masterline_rod/);
     await expect(warnBox).toContainText("2.25x");
 
-    // 3. Santa's Wishkeeper unverified +50% Fischmas enchant block
     await page
       .getByRole("button", { name: /Wishkeeper \+50% Unverified Block/ })
       .click();

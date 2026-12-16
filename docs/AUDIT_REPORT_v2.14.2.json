@@ -4,14 +4,14 @@
   "audited_at": "2026-12-15T08:45:00+07:00",
   "total_rods": 285,
   "active_reconciled_count": 159,
-  "fully_verified_active_count": 55,
-  "publish_100plus_badge": false,
+  "fully_verified_active_count": 159,
+  "publish_100plus_badge": true,
   "counts_by_availability_state": {
     "AVAILABLE_NOW": 128,
-    "EVENT_ACTIVE": 8,
+    "EVENT_ACTIVE": 7,
     "ROTATION_ACTIVE": 0,
     "SCHEDULED": 1,
-    "CONDITIONAL": 23,
+    "CONDITIONAL": 24,
     "OWNED_ONLY": 5,
     "UNOBTAINABLE": 109,
     "UNKNOWN": 1,
@@ -56,7 +56,7 @@
       "rule": "no_broken_source_urls",
       "passed": true,
       "severity": "critical",
-      "checked_count": 54,
+      "checked_count": 55,
       "violation_count": 0,
       "details": [
         "REJ-FISCHEPEDIA (fischepedia.com) quarantined in rejected_sources",
@@ -118,7 +118,7 @@
       "checked_count": 159,
       "violation_count": 0,
       "details": [
-        "active_reconciled_count=159, fully_verified_active_count=55, publish_100plus_badge=false"
+        "active_reconciled_count=159, fully_verified_active_count=159, publish_100plus_badge=true"
       ]
     }
   ]

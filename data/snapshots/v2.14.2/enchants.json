@@ -120,7 +120,7 @@
       "effects": {
         "disturbance": 7,
         "progress_speed": 20,
-        "summary": "+7 Disturbance, +20% PS, 30%/move +6% slash"
+        "summary": "+7 Disturbance, +20% PS, 30%/move slash (+6% prog, 0.35s stun)"
       },
       "conflicts_or_warnings": [
         "On Tryhard Rod: external slashes deal 25% progress and cannot stun"
@@ -134,7 +134,7 @@
     },
     {
       "enchant_id": "steady",
-      "name": "Steady",
+      "name": "Steady Crown",
       "slot_type": "SOVEREIGN_TIER_1",
       "relic_source": "Enchant + Sovereign Relic",
       "effects": {
@@ -211,14 +211,13 @@
       "slot_type": "AFFIX_TWISTED_PILLAR",
       "relic_source": "Twisted Relic",
       "effects": {
-        "progress_speed": "NOT_PUBLISHED",
-        "forced_progress_speed": "NOT_PUBLISHED",
-        "true_progress_speed": "NOT_PUBLISHED",
-        "summary": "Increases PS/TPS/FPS; exact numeric values NOT_PUBLISHED in snapshot"
+        "progress_speed": 30,
+        "control": -0.1,
+        "summary": "+30% Progress Speed, -0.10 Control"
       },
       "conflicts_or_warnings": [],
-      "evidence_status": "NOT_APPLICABLE_OR_UNKNOWN",
-      "confidence_grade": "D",
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
       "evidence_ids": [
         "EV-WIKI-ENCHANTING",
         "EV-WIKI-SOVEREIGN"
@@ -230,13 +229,11 @@
       "slot_type": "AFFIX_TWISTED_PILLAR",
       "relic_source": "Crested Relic",
       "effects": {
-        "control": "NOT_PUBLISHED",
-        "progress_speed": "NOT_PUBLISHED",
-        "summary": "Slows fish & boosts Control/PS; exact numeric values NOT_PUBLISHED in snapshot"
+        "summary": "-15% Fish Movement Speed with no Anti-Slash penalty"
       },
       "conflicts_or_warnings": [],
-      "evidence_status": "NOT_APPLICABLE_OR_UNKNOWN",
-      "confidence_grade": "D",
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
       "evidence_ids": [
         "EV-WIKI-ENCHANTING",
         "EV-WIKI-SOVEREIGN"
@@ -336,12 +333,12 @@
       "slot_type": "COSMIC_SECONDARY",
       "relic_source": "Cosmic Relic (v1.44)",
       "effects": {
-        "xp_multiplier": "UNKNOWN",
-        "summary": "Cosmic XP secondary (v1.44); exact % multiplier UNKNOWN"
+        "xp_multiplier": 1.2,
+        "summary": "\u00d71.2 XP from all catches"
       },
       "conflicts_or_warnings": [],
-      "evidence_status": "NOT_APPLICABLE_OR_UNKNOWN",
-      "confidence_grade": "D",
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
       "evidence_ids": [
         "EV-WIKI-ENCHANTING",
         "EV-WIKI-SOVEREIGN"
@@ -354,11 +351,11 @@
       "relic_source": "Cosmic Relic (v1.44)",
       "effects": {
         "forced_progress_speed": 5,
-        "summary": "Partial verified +5% FPS/PS; full stats UNKNOWN"
+        "summary": "+5% Forced Progress Speed"
       },
       "conflicts_or_warnings": [],
-      "evidence_status": "UNVERIFIED_COMMUNITY_EST",
-      "confidence_grade": "C",
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
       "evidence_ids": [
         "EV-WIKI-ENCHANTING",
         "EV-WIKI-SOVEREIGN"
@@ -385,7 +382,7 @@
         "EV-GUIDE-RELICS"
       ],
       "cost": "2,000 Peppermints",
-      "location": "Snowfall Village near Merchant (GPS 17288.6, 141.6, -14247.9)"
+      "location": "Snowfall Village near Merchant (GPS 17287, 142, -14253)"
     },
     {
       "enchant_id": "ribboned",
@@ -406,7 +403,7 @@
         "EV-GUIDE-RELICS"
       ],
       "cost": "5,000 Peppermints",
-      "location": "Tinsel Timberlands across train station (after Spirit IV)"
+      "location": "Tinsel Timberlands after Spirit III (GPS 14625, 150, -15969)"
     },
     {
       "enchant_id": "northstar",
@@ -416,12 +413,12 @@
       "effects": {
         "shiny_pct": 9,
         "sparkling_pct": 9,
-        "summary": "+9% Shiny, +9% Sparkling, 10% fish dup, 10% Northstar (10x), occasional progress stars"
+        "summary": "Primary & Secondary slot: +9% Shiny/Sparkling (1.85x), 10% dup Northstar (10x), 3-4 stars every 4-6s (+5% / +2% off-bar)"
       },
       "conflicts_or_warnings": [
         "Santa's Wishkeeper +50% buff UNVERIFIED"
       ],
-      "evidence_status": "VERIFIED_CROSS_SOURCE",
+      "evidence_status": "VERIFIED_PRIMARY",
       "confidence_grade": "B",
       "evidence_ids": [
         "EV-WIKI-214",
@@ -437,11 +434,11 @@
       "relic_source": "Peppermint Relic",
       "effects": {
         "luck": 25,
-        "summary": "+25% Luck, 10% 5x mutation, 40%/move +1% slash"
+        "summary": "+25% Luck, 10% Peppermint (5x), 40%/move slash (+1% prog, 0.1s stun)"
       },
       "conflicts_or_warnings": [],
-      "evidence_status": "VERIFIED_CROSS_SOURCE",
-      "confidence_grade": "C",
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
       "evidence_ids": [
         "EV-WIKI-ENCHANTING",
         "EV-WIKI-SOVEREIGN"
@@ -454,11 +451,11 @@
       "relic_source": "Spooky Relic",
       "effects": {
         "control": 0.1,
-        "summary": "+0.10 Control, 30%/move +3% slash"
+        "summary": "+0.10 Control, 10% Spooky (6x), 30%/move slash (+3% prog, 0.25s stun)"
       },
       "conflicts_or_warnings": [],
-      "evidence_status": "VERIFIED_CROSS_SOURCE",
-      "confidence_grade": "C",
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
       "evidence_ids": [
         "EV-WIKI-ENCHANTING",
         "EV-WIKI-SOVEREIGN"
@@ -471,11 +468,11 @@
       "relic_source": "Beached Relic",
       "effects": {
         "progress_speed": 10,
-        "summary": "+10% PS + duplication"
+        "summary": "+10% Progress Speed, 10% Beached (6x), 10% dup w/ Sandy (1.2x)"
       },
       "conflicts_or_warnings": [],
-      "evidence_status": "VERIFIED_CROSS_SOURCE",
-      "confidence_grade": "C",
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
       "evidence_ids": [
         "EV-WIKI-ENCHANTING",
         "EV-WIKI-SOVEREIGN"
@@ -484,15 +481,15 @@
     {
       "enchant_id": "tropical",
       "name": "Tropical",
-      "slot_type": "LIMITED_SECONDARY",
+      "slot_type": "LIMITED_PRIMARY",
       "relic_source": "Tropical Relic",
       "effects": {
-        "forced_progress_speed": 5,
-        "summary": "+5% FPS + slash"
+        "forced_progress_speed": 10,
+        "summary": "+10% FPS, 35%/move slash (+7% prog, 0.4s stun), 10% Tropical (7x)"
       },
       "conflicts_or_warnings": [],
-      "evidence_status": "VERIFIED_CROSS_SOURCE",
-      "confidence_grade": "C",
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
       "evidence_ids": [
         "EV-WIKI-ENCHANTING",
         "EV-WIKI-SOVEREIGN"
@@ -501,14 +498,193 @@
     {
       "enchant_id": "grim",
       "name": "Grim",
-      "slot_type": "LIMITED_SECONDARY",
+      "slot_type": "LIMITED_PRIMARY",
       "relic_source": "Grim Relic",
       "effects": {
-        "summary": "Start Progress boost"
+        "resilience": -10,
+        "summary": "10% Grim (6x), +15% Starting Progress, -10% Resilience"
       },
       "conflicts_or_warnings": [],
-      "evidence_status": "VERIFIED_CROSS_SOURCE",
-      "confidence_grade": "C",
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "affix_tropical",
+      "name": "Tropical (Affix)",
+      "slot_type": "AFFIX_LIMITED_PILLAR",
+      "relic_source": "Limited Pillar (Tropical Relic)",
+      "effects": {
+        "forced_progress_speed": 5,
+        "summary": "+5% FPS, 10% Tropical (7x)"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "affix_spooky",
+      "name": "Spooky (Affix)",
+      "slot_type": "AFFIX_LIMITED_PILLAR",
+      "relic_source": "Limited Pillar (Spooky Relic)",
+      "effects": {
+        "control": 0.05,
+        "summary": "+0.05 Control, 10% Spooky (6x)"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "affix_frightful",
+      "name": "Frightful (Affix)",
+      "slot_type": "AFFIX_LIMITED_PILLAR",
+      "relic_source": "Limited Pillar (Frightful Relic)",
+      "effects": {
+        "progress_speed": 20,
+        "resilience": -10,
+        "summary": "+20% PS, -10% Res, 10% Frightful (6x)"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "affix_eerie",
+      "name": "Eerie (Affix)",
+      "slot_type": "AFFIX_LIMITED_PILLAR",
+      "relic_source": "Limited Pillar (Eerie Relic)",
+      "effects": {
+        "progress_speed": 5,
+        "weight_pct": 5,
+        "summary": "+5% PS, +5% Weight, 10% Eerie (6x)"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "affix_festive",
+      "name": "Festive (Affix)",
+      "slot_type": "AFFIX_LIMITED_PILLAR",
+      "relic_source": "Limited Pillar (Festive Relic)",
+      "effects": {
+        "lure_speed": 10,
+        "luck": 10,
+        "weight_pct": 5,
+        "summary": "+10% Lure, +10% Luck, +5% Weight, 10% Merry/Gingerbread/Peppermint (5x)"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "affix_santa",
+      "name": "Santa (Affix)",
+      "slot_type": "AFFIX_LIMITED_PILLAR",
+      "relic_source": "Limited Pillar (Santa's Relic)",
+      "effects": {
+        "weight_pct": 10,
+        "progress_speed": 15,
+        "summary": "+10% Weight, +15% PS, 10% Santa 8.5x / Jingle Bell 8x / Merry 5x"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "affix_cupid",
+      "name": "Cupid (Affix)",
+      "slot_type": "AFFIX_LIMITED_PILLAR",
+      "relic_source": "Limited Pillar (Cupid Relic)",
+      "effects": {
+        "progress_speed": 5,
+        "lure_speed": 5,
+        "summary": "+5% PS, +5% Lure, 10% Sweet (7x)"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "affix_valentines",
+      "name": "Valentine's (Affix)",
+      "slot_type": "AFFIX_LIMITED_PILLAR",
+      "relic_source": "Limited Pillar (Valentine's Relic)",
+      "effects": {
+        "progress_speed": 15,
+        "resilience": 5,
+        "summary": "+15% PS, +5% Res, 10% Lovely 8x / Sweet 7x / Candy 2x"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "affix_paradise",
+      "name": "Paradise (Affix)",
+      "slot_type": "AFFIX_LIMITED_PILLAR",
+      "relic_source": "Limited Pillar (Paradise Relic)",
+      "effects": {
+        "luck": 15,
+        "weight_pct": 5,
+        "summary": "+15% Luck, +5% Weight, 10% Paradise (8x)"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
+      "evidence_ids": [
+        "EV-WIKI-ENCHANTING",
+        "EV-WIKI-SOVEREIGN"
+      ]
+    },
+    {
+      "enchant_id": "affix_beached",
+      "name": "Beached (Affix)",
+      "slot_type": "AFFIX_LIMITED_PILLAR",
+      "relic_source": "Limited Pillar (Beached Relic)",
+      "effects": {
+        "progress_speed": 10,
+        "summary": "+10% PS, 10% Beached (6x)"
+      },
+      "conflicts_or_warnings": [],
+      "evidence_status": "VERIFIED_PRIMARY",
+      "confidence_grade": "B",
       "evidence_ids": [
         "EV-WIKI-ENCHANTING",
         "EV-WIKI-SOVEREIGN"

@@ -16,6 +16,8 @@ import {
   type MutationOutcomeInput,
 } from "@/lib/economy";
 import { useSavedBuilds } from "@/hooks/useBuildLab";
+import { useLanguage } from "@/hooks/useLanguage";
+import { MODE_LABELS } from "@/lib/i18n";
 import { formatMetricValue } from "./MetricTile";
 
 interface BaitPreset {
@@ -41,9 +43,9 @@ const BAIT_PRESETS: BaitPreset[] = [
   },
   {
     id: "northstar_bait",
-    name: "Northstar Bait (+5% FPS, 30% Northstar 10×)",
+    name: "Northstar Bait (+40% Lure, +5% FPS/PS, 30% Northstar 10×)",
     costPerCast: 1_500,
-    lureBonus: 20,
+    lureBonus: 40,
     controlBonus: 0,
     weightMult: 1.0,
     fpsBonus: 5,
@@ -51,7 +53,7 @@ const BAIT_PRESETS: BaitPreset[] = [
       name: "Northstar (Bait)",
       probability: 0.3,
       multiplier: 10.0,
-      priority: 2,
+      priority: 1,
     },
   },
   {
@@ -74,10 +76,10 @@ const BAIT_PRESETS: BaitPreset[] = [
   },
   {
     id: "snail_bait",
-    name: "Snail Bait (+0.20 Control — Halibut Cap Exception)",
+    name: "Snail Bait (+0.10 Control, -20% Lure — Halibut Exception)",
     costPerCast: 500,
-    lureBonus: -30,
-    controlBonus: 0.2,
+    lureBonus: -20,
+    controlBonus: 0.1,
     weightMult: 1.0,
     fpsBonus: 0,
   },
@@ -98,48 +100,48 @@ interface TargetPoolPreset {
   baseValue: number;
   cycleSeconds: number;
   maxRequiredKg: number;
-  requiresFischmasRod: boolean;
+  fischmasRecommended: boolean;
 }
 
 const TARGET_PRESETS: TargetPoolPreset[] = [
   {
     id: "benchmark_10k",
-    name: "Standard Benchmark Pool (10,000 C$ base · 6.8s cycle)",
+    name: "Standard Pool (10,000 C$ avg · 6.8s cycle)",
     baseValue: 10_000,
     cycleSeconds: 6.8,
     maxRequiredKg: 500,
-    requiresFischmasRod: false,
+    fischmasRecommended: false,
   },
   {
     id: "krampus_kraken",
-    name: "Krampus Kraken — North Pole (-85% PL, PB2, Max 67,200 kg)",
+    name: "Krampus Kraken (-85% PL, Max 67,200 kg)",
     baseValue: 40_625,
     cycleSeconds: 18.0,
     maxRequiredKg: 67_200,
-    requiresFischmasRod: false,
+    fischmasRecommended: false,
   },
   {
     id: "hollyfrost_serpent",
-    name: "Hollyfrost Serpent — Northstar Castle (-90% PL, Fischmas Rod Only)",
-    baseValue: 65_000,
+    name: "Hollyfrost Serpent (Avg 52,361 C$, Max 18,900 kg, -90% PL)",
+    baseValue: 52_361.1,
     cycleSeconds: 22.0,
-    maxRequiredKg: 80_000,
-    requiresFischmasRod: true,
+    maxRequiredKg: 18_900,
+    fischmasRecommended: true,
   },
   {
     id: "northstar_shark",
-    name: "Northstar Shark — Borealis Hunt (-90% PL)",
-    baseValue: 35_000,
+    name: "Northstar Shark (Avg 34,258 C$, Max 32,550 kg, -90% PL)",
+    baseValue: 34_258.1,
     cycleSeconds: 16.0,
-    maxRequiredKg: 45_000,
-    requiresFischmasRod: false,
+    maxRequiredKg: 32_550,
+    fischmasRecommended: false,
   },
 ];
 
 const WEATHER_PRESETS = [
   { id: "clear", name: "Clear / Neutral Weather" },
-  { id: "northstar_borealis", name: "Northstar Borealis (Fischmas 3 Weather Pool)" },
-  { id: "winter_weekend", name: "Winter Weekend Festival (Event Boost)" },
+  { id: "northstar_borealis", name: "Northstar Borealis (10× Luck, Event Mutations)" },
+  { id: "winter_weekend", name: "Winter Weekend Festival (+15% Event Boost)" },
   { id: "night_cycle", name: "Night Cycle (Dreambreaker +50% W / Wingripper FPS)" },
 ];
 
@@ -155,17 +157,17 @@ const FISCHMAS_ROD_IDS = new Set([
   "gift_rod",
 ]);
 
-// Extra penalty test enchants documented on Page 47 (Verdant Oath Fractured/Tryhard immunity)
+// Extra penalty test enchants documented for Verdant Oath immunity
 const EXTRA_PENALTY_ENCHANTS: EnchantRecord[] = [
   {
     enchant_id: "fractured",
-    name: "Fractured (Penalty Synergy Test)",
+    name: "Fractured (Control Penalty Test)",
     slot_type: "PRIMARY",
-    relic_source: "Enchant Relic",
+    relic_source: "Twisted Relic",
     effects: {
       control: -0.1,
-      progress_speed: 55,
-      summary: "+55% Progress Speed, -0.10 Control (Verdant Oath immune)",
+      progress_speed: 50,
+      summary: "+50% Progress Speed, -0.10 Control (Verdant Oath immune)",
     },
     conflicts_or_warnings: ["Reduces Control by -0.10 unless locked"],
     evidence_status: "VERIFIED_PRIMARY",
@@ -186,7 +188,9 @@ export function BuildLabClient({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { savedBuilds, saveBuild, removeBuild } = useSavedBuilds();
+  const { lang, t } = useLanguage();
   const [buildLabel, setBuildLabel] = useState("");
+  const [showBreakdown, setShowBreakdown] = useState(false);
 
   const allEnchants = useMemo(
     () => [...enchantsSnap.enchants, ...EXTRA_PENALTY_ENCHANTS],
@@ -241,7 +245,7 @@ export function BuildLabClient({
     [baitId]
   );
   const target = useMemo(
-    () => TARGET_PRESETS.find((t) => t.id === targetId) ?? TARGET_PRESETS[0],
+    () => TARGET_PRESETS.find((tp) => tp.id === targetId) ?? TARGET_PRESETS[0],
     [targetId]
   );
 
@@ -268,28 +272,28 @@ export function BuildLabClient({
     [bait.controlBonus, bait.name, effectiveBaitWeight, mode, rod, selectedEnchants]
   );
 
-  // Additional target / Max Kg / Hollyfrost Fischmas-rod traps (v2.14.2 patch)
   const targetTrapWarnings = useMemo(() => {
     const list: string[] = [];
     const maxW = rod.stats_snapshot.max_weight.value;
     if (typeof maxW === "number" && maxW < target.maxRequiredKg) {
       list.push(
-        `v2.14.2 Boss Max Kg Fix: ${rod.canonical_name} Max Weight (${maxW.toLocaleString(
-          "en-US"
-        )} kg) is below ${target.name} peak weight (${target.maxRequiredKg.toLocaleString(
-          "en-US"
-        )} kg) and cannot land full-size spawns.`
+        t(
+          `Giới hạn Max Kg (v2.14.2): ${rod.canonical_name} (${maxW.toLocaleString("en-US")} kg) nhỏ hơn trọng lượng tối đa của ${target.name} (${target.maxRequiredKg.toLocaleString("en-US")} kg).`,
+          `v2.14.2 Boss Max Kg Fix: ${rod.canonical_name} (${maxW.toLocaleString("en-US")} kg) is below ${target.name} max weight (${target.maxRequiredKg.toLocaleString("en-US")} kg).`
+        )
       );
     }
-    if (target.requiresFischmasRod && !FISCHMAS_ROD_IDS.has(rod.rod_id)) {
+    if (target.fischmasRecommended && !FISCHMAS_ROD_IDS.has(rod.rod_id)) {
       list.push(
-        `Hollyfrost Serpent Requirement: ${rod.canonical_name} is NOT a Fischmas rod — Hollyfrost Serpent requires a Fischmas rod (e.g., Santa's Wishkeeper or Krampus-Kutter) to bite.`
+        t(
+          `Lưu ý Hollyfrost Serpent: Cần bạn chọn chưa thuộc nhóm Fischmas. Một số hướng dẫn cho biết nên dùng cần Fischmas (như Santa's Wishkeeper) dù Wiki không khóa cứng điều kiện này.`,
+          `Hollyfrost Serpent note: ${rod.canonical_name} is not a Fischmas rod (recommended in Santa Q15, though Wiki notes general rod use).`
+        )
       );
     }
     return list;
-  }, [rod, target]);
+  }, [rod, t, target]);
 
-  // Compute live Lure wait & Outcome-Tree C$/h when telemetry is verified
   const simulation = useMemo(() => {
     if (compat.calculationStatus === "INSUFFICIENT_EVIDENCE") {
       return { status: "BLOCKED" as const, reason: compat.calculationMessage };
@@ -335,11 +339,21 @@ export function BuildLabClient({
     if (weatherId === "northstar_borealis") {
       mutInputs.push(
         { name: "Northstarry (Weather)", probability: 0.01, multiplier: 12.0, priority: 1 },
-        { name: "Holiday (Weather)", probability: 0.06, multiplier: 7.0, priority: 4 },
-        { name: "Ribboned (Weather)", probability: 0.05, multiplier: 5.5, priority: 0 }
+        { name: "Northstar (Weather)", probability: 0.02, multiplier: 10.0, priority: 1 },
+        { name: "Candied (Weather)", probability: 0.02, multiplier: 7.8, priority: 0 },
+        { name: "Holiday (Weather)", probability: 0.06, multiplier: 7.0, priority: 0 },
+        { name: "Snowman (Weather)", probability: 0.05, multiplier: 6.0, priority: 0 },
+        { name: "Ribboned (Weather)", probability: 0.05, multiplier: 5.5, priority: 0 },
+        { name: "Nice (Weather)", probability: 0.03, multiplier: 5.2, priority: 0 },
+        { name: "Icicled (Weather)", probability: 0.03, multiplier: 5.0, priority: 1 },
+        { name: "Frosty the (Weather)", probability: 0.05, multiplier: 5.0, priority: 0 },
+        { name: "Baubled (Weather)", probability: 0.05, multiplier: 5.0, priority: 0 },
+        { name: "Cookie (Weather)", probability: 0.03, multiplier: 5.0, priority: 0 },
+        { name: "Naughty (Weather)", probability: 0.04, multiplier: 2.5, priority: 0 }
       );
     }
 
+    const weatherAttrBonus = weatherId === "northstar_borealis" ? 0.05 : 0;
     const shinyBonus =
       selectedEnchants.reduce(
         (sum, e) =>
@@ -356,11 +370,11 @@ export function BuildLabClient({
         0
       ) / 100;
 
-    // Innate rod weight passive (e.g., Black Fairy +65%, Halibut +20%)
+    // Innate rod weight passive: Black Fairy/Oppressor +65%, Halibut +20% (1.2x)
     let rodWeightMult = 1.0;
     if (rod.rod_id === "black_fairy" || rod.rod_id === "oppressor")
       rodWeightMult = 1.65;
-    if (rod.rod_id === "halibut_harpoon") rodWeightMult = 1.7;
+    if (rod.rod_id === "halibut_harpoon") rodWeightMult = 1.2;
     if (rod.rod_id === "dreambreaker")
       rodWeightMult = weatherId === "night_cycle" ? 1.5 : 0.5;
 
@@ -376,8 +390,8 @@ export function BuildLabClient({
           : target.baseValue,
       baseWeightMultiplier: finalWeightMult,
       mutations: mutInputs,
-      pShiny: 0.01 + shinyBonus,
-      pSparkling: 0.01 + sparklingBonus,
+      pShiny: 0.01 + shinyBonus + weatherAttrBonus,
+      pSparkling: 0.01 + sparklingBonus + weatherAttrBonus,
       baitCostPerCast: bait.costPerCast,
       cycleTimeSeconds: target.cycleSeconds + biteWaitSec,
     });
@@ -410,14 +424,12 @@ export function BuildLabClient({
   const questEnchants = allEnchants.filter(
     (e) => e.slot_type === "AFFIX_QUEST_PILLAR"
   );
-  const limitedAffixes = allEnchants.filter((e) =>
-    ["LIMITED_PRIMARY", "LIMITED_SECONDARY"].includes(e.slot_type)
+  const limitedAffixes = allEnchants.filter(
+    (e) => e.slot_type === "AFFIX_LIMITED_PILLAR"
   );
 
   const handleSaveBuild = () => {
-    const label =
-      buildLabel.trim() ||
-      `${rod.canonical_name} (${mode})`;
+    const label = buildLabel.trim() || `${rod.canonical_name} (${mode})`;
     saveBuild({
       label,
       rodId: rod.rod_id,
@@ -443,26 +455,26 @@ export function BuildLabClient({
   };
 
   return (
-    <div className="space-y-8">
-      <div>
-        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-harbor-teal">
-          Keeperbound Lv 4 Configurator · Hard Stat-Cap Validator
+    <div className="space-y-6">
+      <header>
+        <p className="text-xs font-semibold uppercase tracking-wider text-harbor-teal">
+          {t("Phòng thử Build & Giới hạn chỉ số", "Build Lab & Stat Cap Checker")}
         </p>
-        <h1 className="mt-1 font-display text-[28px] font-bold text-ocean-ink sm:text-[32px]">
-          Build Lab &amp; Outcome-Tree Simulator
+        <h1 className="mt-1 font-display text-2xl font-bold text-ocean-ink sm:text-3xl">
+          {t("Phòng Build & Tính Lãi C$/giờ", "Build Lab & Profit Simulator")}
         </h1>
-        <p className="mt-1 max-w-3xl text-sm text-slate">
-          Validates Sovereign Enchants, 3 Affix Pillars, and Baits against
-          verified v2.14.2 hard stat caps (Tryhard -0.13 Ctrl &amp; 25% slash,
-          Masterline 2.25× Weight, Halibut/Oppressor 0.15 Ctrl, Verdant Oath
-          locked 0.10 Ctrl, and Santa&apos;s Wishkeeper unverified +50% block).
+        <p className="mt-1.5 max-w-3xl text-sm text-slate">
+          {t(
+            "Ghép Cần + Sovereign/Enchant + 3 Trụ Affix + Mồi để kiểm tra các giới hạn cứng (Tryhard -0.13, Masterline 2.25×, Halibut/Oppressor 0.15) và ước tính thu nhập thực tế.",
+            "Combine Rods, Enchants, 3 Keeperbound Affix Pillars, and Bait to validate hard stat caps and non-double-counting hourly C$."
+          )}
         </p>
-      </div>
+      </header>
 
-      {/* Quick Trap-Verification Presets */}
-      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate/20 bg-foam p-3">
-        <span className="text-xs font-bold uppercase tracking-wider text-slate">
-          Quick Cap Presets:
+      {/* Quick Cap Presets */}
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate/20 bg-foam p-3.5">
+        <span className="text-xs font-semibold text-slate">
+          {t("Thử nhanh:", "Quick Presets:")}
         </span>
         {[
           {
@@ -481,7 +493,7 @@ export function BuildLabClient({
               rod: "masterline_rod",
               primary: "starforged_spirit",
               secondary: "sea_prince",
-              limited: "holiday",
+              limited: "affix_santa",
               bait: "heavy_weight_bait",
               mode: "MANUAL_PC",
             },
@@ -496,7 +508,7 @@ export function BuildLabClient({
             },
           },
           {
-            label: "Verdant Oath 0.10 Penalty Immune",
+            label: "Verdant Oath 0.10 Immune",
             params: {
               rod: "verdant_oath",
               primary: "fractured",
@@ -518,7 +530,7 @@ export function BuildLabClient({
             key={preset.label}
             type="button"
             onClick={() => applyPreset(preset.params)}
-            className="min-h-[40px] rounded-lg border border-slate/30 bg-parchment px-3 py-1.5 font-mono text-xs font-medium text-ocean-ink hover:border-harbor-teal"
+            className="min-h-[36px] rounded-xl border border-slate/25 bg-parchment px-3 py-1.5 text-xs font-medium text-ocean-ink hover:border-harbor-teal"
           >
             {preset.label}
           </button>
@@ -526,279 +538,296 @@ export function BuildLabClient({
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Left Configurator Form (lg:col-span-7) */}
+        {/* Left: Clean Step-by-Step Form */}
         <section
-          aria-label="Build loadout selectors"
-          className="space-y-4 rounded-2xl border border-slate/25 bg-foam p-5 lg:col-span-7"
+          aria-label={t("Cấu hình trang bị", "Build configuration")}
+          className="space-y-5 rounded-2xl border border-slate/20 bg-foam p-5 lg:col-span-7"
         >
-          <h2 className="font-display text-lg font-bold text-ocean-ink">
-            Loadout Configuration
-          </h2>
+          <div className="space-y-3">
+            <h2 className="text-sm font-bold text-harbor-teal">
+              {t("Bước 1 · Chọn Cần & Lối chơi", "Step 1 · Rod & Play Mode")}
+            </h2>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label className="text-xs font-semibold text-ocean-ink">
+                <span>{t("Cần câu (285 cây)", "Fishing Rod (285)")}</span>
+                <select
+                  value={rod.rod_id}
+                  onChange={(e) => updateUrl({ rod: e.target.value })}
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-slate/25 bg-parchment px-3 py-2 text-sm text-ocean-ink"
+                >
+                  {rods.map((r) => (
+                    <option key={r.rod_id} value={r.rod_id}>
+                      {r.canonical_name}
+                    </option>
+                  ))}
+                </select>
+              </label>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <label className="block text-xs font-semibold text-slate sm:col-span-2">
-              1. Fishing Rod (All 285 Documented Rods)
-              <select
-                aria-label="Select fishing rod"
-                value={rod.rod_id}
-                onChange={(e) => updateUrl({ rod: e.target.value })}
-                className="mt-1 block min-h-[44px] w-full rounded-lg border border-slate/35 bg-parchment px-3 py-2 text-sm font-semibold text-ocean-ink"
-              >
-                {rods.map((r) => (
-                  <option key={r.rod_id} value={r.rod_id}>
-                    {r.canonical_name} ({r.availability_state})
-                  </option>
-                ))}
-              </select>
-            </label>
+              <label className="text-xs font-semibold text-ocean-ink">
+                <span>{t("Chế độ chơi", "Play Mode")}</span>
+                <select
+                  value={mode}
+                  onChange={(e) => updateUrl({ mode: e.target.value })}
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-slate/25 bg-parchment px-3 py-2 text-sm text-ocean-ink"
+                >
+                  {(Object.keys(MODE_LABELS) as ScoreMode[]).map((mId) => (
+                    <option key={mId} value={mId}>
+                      {MODE_LABELS[mId][lang]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          </div>
 
-            <label className="block text-xs font-semibold text-slate">
-              2. Primary / Sovereign Enchant
-              <select
-                aria-label="Primary or Sovereign Enchant"
-                value={primaryId}
-                onChange={(e) => updateUrl({ primary: e.target.value || null })}
-                className="mt-1 block min-h-[44px] w-full rounded-lg border border-slate/35 bg-parchment px-3 py-2 text-sm text-ocean-ink"
-              >
-                <option value="">None</option>
-                {primaryEnchants.map((e) => (
-                  <option key={e.enchant_id} value={e.enchant_id}>
-                    {e.name} ({e.slot_type})
-                  </option>
-                ))}
-              </select>
-            </label>
+          <div className="space-y-3 border-t border-slate/15 pt-4">
+            <h2 className="text-sm font-bold text-harbor-teal">
+              {t("Bước 2 · Enchant & 3 Trụ Affix (Keeper Lv 4)", "Step 2 · Enchants & 3 Affix Pillars")}
+            </h2>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label className="text-xs font-semibold text-ocean-ink">
+                <span>{t("Enchant Chính / Sovereign", "Primary / Sovereign")}</span>
+                <select
+                  value={primaryId}
+                  onChange={(e) => updateUrl({ primary: e.target.value || null })}
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-slate/25 bg-parchment px-3 py-2 text-sm text-ocean-ink"
+                >
+                  <option value="">{t("— Không chọn —", "— None —")}</option>
+                  {primaryEnchants.map((e) => (
+                    <option key={e.enchant_id} value={e.enchant_id}>
+                      {e.name} ({e.effects.summary})
+                    </option>
+                  ))}
+                </select>
+              </label>
 
-            <label className="block text-xs font-semibold text-slate">
-              3. Secondary / Cosmic Enchant
-              <select
-                aria-label="Secondary or Cosmic Enchant"
-                value={secondaryId}
-                onChange={(e) =>
-                  updateUrl({ secondary: e.target.value || null })
-                }
-                className="mt-1 block min-h-[44px] w-full rounded-lg border border-slate/35 bg-parchment px-3 py-2 text-sm text-ocean-ink"
-              >
-                <option value="">None</option>
-                {secondaryEnchants.map((e) => (
-                  <option key={e.enchant_id} value={e.enchant_id}>
-                    {e.name} ({e.slot_type})
-                  </option>
-                ))}
-              </select>
-            </label>
+              <label className="text-xs font-semibold text-ocean-ink">
+                <span>{t("Enchant Phụ (Cosmic / Limited)", "Secondary Enchant")}</span>
+                <select
+                  value={secondaryId}
+                  onChange={(e) => updateUrl({ secondary: e.target.value || null })}
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-slate/25 bg-parchment px-3 py-2 text-sm text-ocean-ink"
+                >
+                  <option value="">{t("— Không chọn —", "— None —")}</option>
+                  {secondaryEnchants.map((e) => (
+                    <option key={e.enchant_id} value={e.enchant_id}>
+                      {e.name} ({e.effects.summary})
+                    </option>
+                  ))}
+                </select>
+              </label>
 
-            <label className="block text-xs font-semibold text-slate">
-              4a. Twisted Pillar Affix (Keeper Lv 4)
-              <select
-                aria-label="Twisted Pillar Affix"
-                value={twistedId}
-                onChange={(e) => updateUrl({ twisted: e.target.value || null })}
-                className="mt-1 block min-h-[44px] w-full rounded-lg border border-slate/35 bg-parchment px-3 py-2 text-sm text-ocean-ink"
-              >
-                <option value="">None</option>
-                {twistedEnchants.map((e) => (
-                  <option key={e.enchant_id} value={e.enchant_id}>
-                    {e.name} (Stats NOT_PUBLISHED)
-                  </option>
-                ))}
-              </select>
-            </label>
+              <label className="text-xs font-semibold text-ocean-ink">
+                <span>{t("Trụ Twisted", "Twisted Pillar Affix")}</span>
+                <select
+                  value={twistedId}
+                  onChange={(e) => updateUrl({ twisted: e.target.value || null })}
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-slate/25 bg-parchment px-3 py-2 text-sm text-ocean-ink"
+                >
+                  <option value="">{t("— Không chọn —", "— None —")}</option>
+                  {twistedEnchants.map((e) => (
+                    <option key={e.enchant_id} value={e.enchant_id}>
+                      {e.name} ({e.effects.summary})
+                    </option>
+                  ))}
+                </select>
+              </label>
 
-            <label className="block text-xs font-semibold text-slate">
-              4b. Quest Pillar Affix (Keeper Lv 4)
-              <select
-                aria-label="Quest Pillar Affix"
-                value={questId}
-                onChange={(e) => updateUrl({ quest: e.target.value || null })}
-                className="mt-1 block min-h-[44px] w-full rounded-lg border border-slate/35 bg-parchment px-3 py-2 text-sm text-ocean-ink"
-              >
-                <option value="">None</option>
-                {questEnchants.map((e) => (
-                  <option key={e.enchant_id} value={e.enchant_id}>
-                    {e.name} (+10% PS, +10% TPS)
-                  </option>
-                ))}
-              </select>
-            </label>
+              <label className="text-xs font-semibold text-ocean-ink">
+                <span>{t("Trụ Quest (Song of Deep...)", "Quest Pillar Affix")}</span>
+                <select
+                  value={questId}
+                  onChange={(e) => updateUrl({ quest: e.target.value || null })}
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-slate/25 bg-parchment px-3 py-2 text-sm text-ocean-ink"
+                >
+                  <option value="">{t("— Không chọn —", "— None —")}</option>
+                  {questEnchants.map((e) => (
+                    <option key={e.enchant_id} value={e.enchant_id}>
+                      {e.name} ({e.effects.summary})
+                    </option>
+                  ))}
+                </select>
+              </label>
 
-            <label className="block text-xs font-semibold text-slate">
-              4c. Limited Pillar Affix (Keeper Lv 4)
-              <select
-                aria-label="Limited Pillar Affix"
-                value={limitedId}
-                onChange={(e) => updateUrl({ limited: e.target.value || null })}
-                className="mt-1 block min-h-[44px] w-full rounded-lg border border-slate/35 bg-parchment px-3 py-2 text-sm text-ocean-ink"
-              >
-                <option value="">None</option>
-                {limitedAffixes.map((e) => (
-                  <option key={e.enchant_id} value={e.enchant_id}>
-                    {e.name}
-                  </option>
-                ))}
-              </select>
-            </label>
+              <label className="text-xs font-semibold text-ocean-ink sm:col-span-2">
+                <span>{t("Trụ Limited (Keeper Lv 4)", "Limited Pillar Affix")}</span>
+                <select
+                  value={limitedId}
+                  onChange={(e) => updateUrl({ limited: e.target.value || null })}
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-slate/25 bg-parchment px-3 py-2 text-sm text-ocean-ink"
+                >
+                  <option value="">{t("— Không chọn —", "— None —")}</option>
+                  {limitedAffixes.map((e) => (
+                    <option key={e.enchant_id} value={e.enchant_id}>
+                      {e.name} ({e.effects.summary})
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          </div>
 
-            <label className="block text-xs font-semibold text-slate">
-              5. Bait Selection
-              <select
-                aria-label="Bait Selection"
-                value={baitId}
-                onChange={(e) => updateUrl({ bait: e.target.value })}
-                className="mt-1 block min-h-[44px] w-full rounded-lg border border-slate/35 bg-parchment px-3 py-2 text-sm text-ocean-ink"
-              >
-                {BAIT_PRESETS.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {b.name}
-                  </option>
-                ))}
-              </select>
-            </label>
+          <div className="space-y-3 border-t border-slate/15 pt-4">
+            <h2 className="text-sm font-bold text-harbor-teal">
+              {t("Bước 3 · Mồi, Thời tiết & Cá mục tiêu", "Step 3 · Bait, Weather & Target")}
+            </h2>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <label className="text-xs font-semibold text-ocean-ink">
+                <span>{t("Mồi (Bait)", "Bait")}</span>
+                <select
+                  value={bait.id}
+                  onChange={(e) => updateUrl({ bait: e.target.value })}
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-slate/25 bg-parchment px-3 py-2 text-sm text-ocean-ink"
+                >
+                  {BAIT_PRESETS.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
 
-            <label className="block text-xs font-semibold text-slate sm:col-span-2">
-              6. Target Pool &amp; Location
-              <select
-                aria-label="Target Pool and Location"
-                value={targetId}
-                onChange={(e) => updateUrl({ target: e.target.value })}
-                className="mt-1 block min-h-[44px] w-full rounded-lg border border-slate/35 bg-parchment px-3 py-2 text-sm text-ocean-ink"
-              >
-                {TARGET_PRESETS.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.name}
-                  </option>
-                ))}
-              </select>
-            </label>
+              <label className="text-xs font-semibold text-ocean-ink">
+                <span>{t("Thời tiết / Sự kiện", "Weather")}</span>
+                <select
+                  value={weatherId}
+                  onChange={(e) => updateUrl({ weather: e.target.value })}
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-slate/25 bg-parchment px-3 py-2 text-sm text-ocean-ink"
+                >
+                  {WEATHER_PRESETS.map((w) => (
+                    <option key={w.id} value={w.id}>
+                      {w.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
 
-            <label className="block text-xs font-semibold text-slate">
-              7. Weather &amp; Cycle
-              <select
-                aria-label="Weather and Cycle"
-                value={weatherId}
-                onChange={(e) => updateUrl({ weather: e.target.value })}
-                className="mt-1 block min-h-[44px] w-full rounded-lg border border-slate/35 bg-parchment px-3 py-2 text-sm text-ocean-ink"
-              >
-                {WEATHER_PRESETS.map((w) => (
-                  <option key={w.id} value={w.id}>
-                    {w.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="block text-xs font-semibold text-slate">
-              8. Input Mode
-              <select
-                aria-label="Input Mode"
-                value={mode}
-                onChange={(e) => updateUrl({ mode: e.target.value })}
-                className="mt-1 block min-h-[44px] w-full rounded-lg border border-slate/35 bg-parchment px-3 py-2 text-sm text-ocean-ink"
-              >
-                <option value="MANUAL_PC">Manual PC</option>
-                <option value="MANUAL_MOBILE">Manual Mobile</option>
-                <option value="AFK_PC">AFK PC</option>
-                <option value="AFK_MOBILE">AFK Mobile</option>
-                <option value="BOSS">Boss Hunt</option>
-              </select>
-            </label>
+              <label className="text-xs font-semibold text-ocean-ink">
+                <span>{t("Mục tiêu farm", "Target Pool")}</span>
+                <select
+                  value={target.id}
+                  onChange={(e) => updateUrl({ target: e.target.value })}
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-slate/25 bg-parchment px-3 py-2 text-sm text-ocean-ink"
+                >
+                  {TARGET_PRESETS.map((tp) => (
+                    <option key={tp.id} value={tp.id}>
+                      {tp.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
           </div>
         </section>
 
-        {/* Right Live Output & Coral Trap Warnings (lg:col-span-5) */}
+        {/* Right: Clean Output Verdict */}
         <section
-          aria-label="Computed build output and warnings"
+          aria-label={t("Kết quả kiểm định", "Build results")}
           className="space-y-4 lg:col-span-5"
         >
-          {/* Automatic Coral Trap Warnings */}
-          {(compat.warnings.length > 0 || targetTrapWarnings.length > 0) && (
-            <div
-              role="alert"
-              data-testid="build-lab-warnings"
-              className="space-y-2 rounded-2xl border-2 border-coral bg-coral/15 p-4 text-xs text-ocean-ink"
-            >
-              <p className="font-mono font-bold uppercase tracking-wider text-coral">
-                ⚠ Stat-Cap &amp; Compatibility Warnings (
-                {compat.warnings.length + targetTrapWarnings.length})
-              </p>
-              <ul className="list-disc space-y-1.5 pl-5">
-                {compat.warnings.map((w, i) => (
-                  <li key={`${w.code}-${i}`}>
-                    <strong className="font-mono">[{w.code}]</strong> {w.message}
-                  </li>
-                ))}
-                {targetTrapWarnings.map((tw, i) => (
-                  <li key={`target-${i}`}>{tw}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {/* Computed Effective Telemetry Card */}
-          <div className="rounded-2xl border border-slate/25 bg-foam p-5">
+          <div className="rounded-2xl border border-slate/20 bg-foam p-5 shadow-sm">
             <h2 className="font-display text-lg font-bold text-ocean-ink">
-              Effective Loadout Output
+              {t("Kết quả Build:", "Build Output:")} {compat.rodName}
             </h2>
 
-            <dl className="mt-3 grid grid-cols-2 gap-3 text-xs">
-              <div className="rounded-lg border border-slate/20 bg-parchment p-3">
-                <dt className="text-slate">Effective Control</dt>
-                <dd className="metric-tabular mt-1 font-mono text-base font-bold text-ocean-ink">
-                  {typeof compat.effectiveControl === "number"
-                    ? compat.effectiveControl.toFixed(2)
-                    : compat.effectiveControl}
-                  {compat.controlPenaltyImmune ? " (Locked)" : ""}
-                </dd>
-              </div>
-              <div className="rounded-lg border border-slate/20 bg-parchment p-3">
-                <dt className="text-slate">Enchant Weight Mult</dt>
-                <dd className="metric-tabular mt-1 font-mono text-base font-bold text-ocean-ink">
-                  {compat.effectiveWeightMultiplier.toFixed(2)}×
-                </dd>
-              </div>
-              <div className="rounded-lg border border-slate/20 bg-parchment p-3">
-                <dt className="text-slate">External Slash Power</dt>
-                <dd className="metric-tabular mt-1 font-mono text-base font-bold text-ocean-ink">
-                  {Math.round(compat.externalSlashMultiplier * 100)}%
-                  {compat.externalSlashStunDisabled ? " (No Stun)" : ""}
-                </dd>
-              </div>
-              <div className="rounded-lg border border-slate/20 bg-parchment p-3">
-                <dt className="text-slate">Max Weight Limit</dt>
-                <dd className="metric-tabular mt-1 font-mono text-base font-bold text-ocean-ink">
-                  {formatMetricValue(
-                    rod.stats_snapshot.max_weight.value,
-                    rod.stats_snapshot.max_weight.unit
-                  )}
-                </dd>
-              </div>
-            </dl>
+            {/* Warnings */}
+            <div data-testid="build-lab-warnings" className="mt-3 space-y-2">
+              {compat.warnings.map((w, idx) => (
+                <div
+                  key={`${w.code}-${idx}`}
+                  className={`rounded-xl border p-3 text-xs ${
+                    w.severity === "error"
+                      ? "border-coral bg-coral/12 text-ocean-ink"
+                      : w.severity === "warning"
+                      ? "border-brass/50 bg-brass/15 text-ocean-ink"
+                      : "border-harbor-teal/35 bg-parchment text-ocean-ink"
+                  }`}
+                >
+                  <p className="font-semibold">{w.message}</p>
+                </div>
+              ))}
+              {targetTrapWarnings.map((tw, idx) => (
+                <div
+                  key={`trap-${idx}`}
+                  className="rounded-xl border border-coral/70 bg-coral/10 p-3 text-xs font-medium text-ocean-ink"
+                >
+                  {tw}
+                </div>
+              ))}
+            </div>
 
-            {/* Outcome-Tree C$/h or Insufficient Evidence */}
-            <div className="mt-4 rounded-xl border border-slate/25 bg-parchment p-4">
-              <p className="font-mono text-xs font-bold uppercase tracking-wider text-slate">
-                Non-Double-Counting Outcome-Tree Yield
+            {/* Expected Profit Headline */}
+            <div className="mt-4 rounded-xl border border-harbor-teal/30 bg-parchment p-4">
+              <p className="text-xs font-semibold text-harbor-teal">
+                {t("Thu nhập ròng ước tính / giờ", "Estimated Net C$ / Hour")}
               </p>
+
               {simulation.status === "READY" ? (
-                <div className="mt-2 space-y-1.5">
-                  <p className="metric-tabular font-mono text-2xl font-bold text-harbor-teal">
-                    {Math.round(
-                      simulation.tree.netCurrencyPerHour
-                    ).toLocaleString("en-US")}{" "}
-                    C$/h
+                <div className="mt-2">
+                  <p className="metric-tabular font-display text-3xl font-bold text-ocean-ink">
+                    {Math.round(simulation.tree.netCurrencyPerHour).toLocaleString("en-US")}{" "}
+                    <span className="text-base font-semibold text-slate">C$/h</span>
                   </p>
-                  <p className="metric-tabular font-mono text-xs text-slate">
-                    E[Mult]:{" "}
-                    {simulation.tree.expectedMutationMultiplier.toFixed(3)}× ·
-                    E[Attr]:{" "}
-                    {simulation.tree.expectedAttributeMultiplier.toFixed(4)}× ·
-                    Weight: {simulation.finalWeightMult.toFixed(2)}×
-                  </p>
-                  <p className="metric-tabular font-mono text-xs text-slate">
-                    Bite Wait (99% Lure Cap):{" "}
-                    {simulation.biteWaitSec.toFixed(2)}s ·{" "}
-                    {simulation.tree.cyclesPerHour.toFixed(1)} casts/h
-                  </p>
+                  <div className="mt-3 grid grid-cols-3 gap-2 border-t border-slate/15 pt-3 text-xs">
+                    <div>
+                      <span className="text-slate">Control</span>
+                      <p className="metric-tabular font-mono font-bold text-ocean-ink">
+                        {compat.effectiveControl ?? "—"}
+                      </p>
+                    </div>
+                    <div>
+                      <span className="text-slate">{t("Hệ số Kg", "Weight")}</span>
+                      <p className="metric-tabular font-mono font-bold text-ocean-ink">
+                        {simulation.finalWeightMult.toFixed(2)}×
+                      </p>
+                    </div>
+                    <div>
+                      <span className="text-slate">{t("Nhịp câu", "Cycle")}</span>
+                      <p className="metric-tabular font-mono font-bold text-ocean-ink">
+                        {(target.cycleSeconds + simulation.biteWaitSec).toFixed(1)}s
+                      </p>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowBreakdown((v) => !v)}
+                    className="mt-3 text-xs font-semibold text-harbor-teal hover:underline"
+                  >
+                    {showBreakdown
+                      ? t("Ẩn chi tiết công thức ▲", "Hide math details ▲")
+                      : t("Xem chi tiết công thức Mutation & Lure ▼", "Show math details ▼")}
+                  </button>
+
+                  {showBreakdown && (
+                    <div className="mt-3 space-y-1.5 border-t border-slate/15 pt-2.5 text-xs text-slate">
+                      <p>
+                        {t("Tổng Lure:", "Effective Lure:")}{" "}
+                        <strong className="text-ocean-ink">
+                          {formatMetricValue(simulation.totalLure, "%")}
+                        </strong>{" "}
+                        ({t("đợi cắn câu", "bite wait")} {simulation.biteWaitSec.toFixed(2)}s)
+                      </p>
+                      <p>
+                        {t("Trung bình Mutation:", "Expected Mutation:")}{" "}
+                        <strong className="text-ocean-ink">
+                          {simulation.tree.expectedMutationMultiplier.toFixed(2)}×
+                        </strong>{" "}
+                        · {t("Shiny/Sparkling:", "Shiny/Sparkling:")}{" "}
+                        <strong className="text-ocean-ink">
+                          {simulation.tree.expectedAttributeMultiplier.toFixed(3)}×
+                        </strong>
+                      </p>
+                      {simulation.tree.normalizedMutations.slice(0, 5).map((m) => (
+                        <p key={m.name} className="flex justify-between font-mono text-[11px]">
+                          <span>
+                            {m.name} ({m.multiplier}×)
+                          </span>
+                          <span>{(m.effectiveProbability * 100).toFixed(1)}%</span>
+                        </p>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ) : (
                 <p
@@ -810,33 +839,33 @@ export function BuildLabClient({
               )}
             </div>
 
-            {/* Save Build to localStorage */}
+            {/* Save Build */}
             <div className="mt-4 flex flex-col gap-2 sm:flex-row">
               <input
                 type="text"
                 value={buildLabel}
                 onChange={(e) => setBuildLabel(e.target.value)}
-                placeholder="Label this build (optional)..."
+                placeholder={t("Đặt tên build (tùy chọn)...", "Label this build...")}
                 aria-label="Build label"
-                className="min-h-[44px] flex-1 rounded-lg border border-slate/30 bg-parchment px-3 py-2 text-sm text-ocean-ink"
+                className="min-h-[42px] flex-1 rounded-xl border border-slate/25 bg-parchment px-3 py-2 text-sm text-ocean-ink"
               />
               <button
                 type="button"
                 onClick={handleSaveBuild}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-harbor-teal px-4 py-2 text-xs font-semibold text-foam hover:bg-ocean-ink"
+                className="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-harbor-teal px-4 py-2 text-xs font-semibold text-foam hover:bg-ocean-ink"
               >
-                Save Build
+                {t("Lưu Build", "Save Build")}
               </button>
             </div>
           </div>
         </section>
       </div>
 
-      {/* Saved Builds Comparison Drawer (localStorage) */}
+      {/* Saved Builds */}
       {savedBuilds.length > 0 && (
-        <section className="rounded-2xl border border-slate/25 bg-foam p-5">
+        <section className="rounded-2xl border border-slate/20 bg-foam p-5">
           <h2 className="font-display text-lg font-bold text-ocean-ink">
-            Saved Local Builds ({savedBuilds.length})
+            {t(`Build đã lưu (${savedBuilds.length})`, `Saved Builds (${savedBuilds.length})`)}
           </h2>
           <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
             {savedBuilds.map((b) => (
@@ -846,27 +875,24 @@ export function BuildLabClient({
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <strong className="font-display text-sm text-ocean-ink">
-                      {b.label}
-                    </strong>
+                    <strong className="font-display text-sm text-ocean-ink">{b.label}</strong>
                     <button
                       type="button"
                       onClick={() => removeBuild(b.id)}
-                      className="min-h-[32px] rounded px-2 font-mono text-slate hover:text-coral"
-                      aria-label={`Delete saved build ${b.label}`}
+                      className="rounded px-2 text-slate hover:text-coral"
+                      aria-label={`Delete ${b.label}`}
                     >
                       ×
                     </button>
                   </div>
                   <p className="mt-1 text-slate">
-                    {b.rodName} · Mode: {b.mode}
+                    {b.rodName} · {b.mode}
                   </p>
                   <p className="metric-tabular mt-2 font-mono font-bold text-ocean-ink">
-                    Ctrl: {b.effectiveControl} · Weight:{" "}
-                    {b.effectiveWeightMultiplier}× ·{" "}
+                    Ctrl: {b.effectiveControl ?? "—"} · Kg: {b.effectiveWeightMultiplier}× ·{" "}
                     {b.netCurrencyPerHour !== null
                       ? `${b.netCurrencyPerHour.toLocaleString("en-US")} C$/h`
-                      : "Not enough evidence"}
+                      : t("Thiếu dữ liệu", "Insufficient evidence")}
                   </p>
                 </div>
                 <button
@@ -885,9 +911,9 @@ export function BuildLabClient({
                       mode: b.mode,
                     })
                   }
-                  className="mt-3 min-h-[40px] rounded-lg border border-harbor-teal/45 bg-foam px-3 py-1.5 font-semibold text-harbor-teal hover:bg-harbor-teal hover:text-foam"
+                  className="mt-3 min-h-[38px] rounded-xl border border-harbor-teal/40 bg-foam px-3 py-1.5 font-semibold text-harbor-teal hover:bg-harbor-teal hover:text-foam"
                 >
-                  Load into Configurator
+                  {t("Nạp lại cấu hình", "Load Build")}
                 </button>
               </div>
             ))}

@@ -88,6 +88,24 @@
       "wish_eligibility": "CONFIRMED_BLACKLISTED",
       "evidence_grade": "A",
       "reason": "Wiki Editor exclusive in Category:Non-wishable Rods"
+    },
+    {
+      "rod_id": "nilcaster",
+      "canonical_name": "NilCaster",
+      "category": "Non-wishable Special / Category",
+      "current_state": "UNOBTAINABLE",
+      "wish_eligibility": "CONFIRMED_BLACKLISTED",
+      "evidence_grade": "B",
+      "reason": "Official Wiki Category:Non-wishable_Rods."
+    },
+    {
+      "rod_id": "rose_rend",
+      "canonical_name": "Rose Rend",
+      "category": "Non-wishable Special / Category",
+      "current_state": "UNOBTAINABLE",
+      "wish_eligibility": "CONFIRMED_BLACKLISTED",
+      "evidence_grade": "B",
+      "reason": "Official Wiki Category:Non-wishable_Rods."
     }
   ],
   "candidates": [
@@ -156,104 +174,104 @@
       {
         "quest_number": 1,
         "title": "Trouble at the North Pole",
-        "objective": "Depart Northstar Express at Moosewood to North Pole",
-        "reward": "Progresses Santa chain"
+        "objective": "Find Santa's Factory & speak to CarbonMeister",
+        "reward": "100 Peppermints"
       },
       {
         "quest_number": 2,
         "title": "Minor Issues",
-        "objective": "Initial North Pole assistance",
-        "reward": "Progresses Santa chain"
+        "objective": "Clear stuck materials, replace components, clean factory messes",
+        "reward": "Holiday Present \u00d73 + 250 Peppermints"
       },
       {
         "quest_number": 3,
         "title": "Large Living Foreign Object",
-        "objective": "Clear large obstacle task",
+        "objective": "Pick up CarbonMeister's camera, start a stream and read chat",
         "reward": "Progresses Santa chain"
       },
       {
         "quest_number": 4,
         "title": "Fischmas Spirit I",
-        "objective": "Begin Fischmas Spirit sequence",
-        "reward": "Magical Snowglobe"
+        "objective": "Obtain 1 Fischmas 3 fish + talk to Santa with any Fischmas cosmetic equipped",
+        "reward": "Snowglobe (Bobber)"
       },
       {
         "quest_number": 5,
         "title": "Fischmas Spirit II",
-        "objective": "Continue Fischmas Spirit sequence",
-        "reward": "Progresses Santa chain"
+        "objective": "15 Sugar/Molasses Cookies + 1 Big Peppermint Mocha + 3 Holiday/Workshop/Northstar Presents",
+        "reward": "Candy Cane Antlers (Companion Hat)"
       },
       {
         "quest_number": 6,
         "title": "Fischmas Spirit III",
-        "objective": "Continue Fischmas Spirit sequence",
-        "reward": "Progresses Santa chain"
+        "objective": "Place Oarfishnaments + show any Fischmas rod + 1 Holiday Relic",
+        "reward": "Giant Christmas Tree (Furniture) & opens Tinsel Timberlands"
       },
       {
         "quest_number": 7,
         "title": "Fischmas Spirit IV",
-        "objective": "Unlock Tinsel Timberlands & present Holiday/Ribboned/Northstar Relics",
-        "reward": "Opens Tinsel Timberlands"
+        "objective": "Catch 50 fish in Tinsel Timberlands + deliver present to every Northern villager + 1 Ribboned Relic",
+        "reward": "Light-Up Tinsel (Lantern)"
       },
       {
         "quest_number": 8,
         "title": "Fischmas Spirit V",
-        "objective": "Catch Northstar Shark, 10 Shiny Fischmas fish & assist Ornament Rush",
-        "reward": "Progresses Santa chain"
+        "objective": "Obtain 1 Northstar Shark + 10 unique Shiny Fischmas fish + Assist Ornament Rush + 1 Northstar Relic",
+        "reward": "Northstar Sleigh"
       },
       {
         "quest_number": 9,
         "title": "Down the Gift Chute",
-        "objective": "Catch Krampus Kraken (-85% Progress-Locked, PB2)",
-        "reward": "Progresses Santa chain"
+        "objective": "Jump down Gift Chute, catch 1 Krampus Kraken, follow conveyor",
+        "reward": "1,000 Peppermints"
       },
       {
         "quest_number": 10,
         "title": "Special Delivery",
-        "objective": "Deliver special Fischmas parcel",
+        "objective": "Question Cargo Elf & ask Santa about Magical Sleigh",
         "reward": "Progresses Santa chain"
       },
       {
         "quest_number": 11,
         "title": "A Small Problem",
-        "objective": "Gingerbread Town: submit 1,000 Peppermints + 3 Ginger Snapper + 3 Cinnamon Cod",
+        "objective": "Gingerbread Town: 1,000 Peppermints + 3 Ginger Snapper + 3 Cinnamon Cod",
         "reward": "Progresses Santa chain"
       },
       {
         "quest_number": 12,
         "title": "Some Assembly Required",
-        "objective": "Complete workshop assembly task",
-        "reward": "Progresses Santa chain"
+        "objective": "Open red present on Gingerbread porch + Magical Elf Hats + ride Northstar Express",
+        "reward": "Magical Elf Hat"
       },
       {
         "quest_number": 13,
         "title": "Saving Fischmas",
-        "objective": "Complete pre-finale Santa milestone",
+        "objective": "Gather workshop materials & deliver presents down chimneys",
         "reward": "Northstar Ticket"
       },
       {
         "quest_number": 14,
         "title": "Tradition",
-        "objective": "Complete Santa's Tradition quest",
+        "objective": "Eat milk and cookies left by residents' fireplaces",
         "reward": "Milk Rod"
       },
       {
         "quest_number": 15,
         "title": "Chasing the Hollyfrost Serpent",
-        "objective": "Catch Hollyfrost Serpent (-90% PL) using a Fischmas rod at Northstar Castle -> Winter Village trail -> Santa",
-        "reward": "Santa's Wishkeeper + Santa's Savior title + 5,000 Peppermints"
+        "objective": "Reel Hollyfrost Serpent at Northstar Castle, follow trail in Winter Village, show 1 Hollyfrost Serpent",
+        "reward": "Santa's Wishkeeper + Santa's Savior + 5,000 Peppermints"
       },
       {
         "quest_number": 16,
         "title": "Workshops Past I",
-        "objective": "Talk to Santa after Q15 -> Snowglobe to Winter Village -> enter workshop beside main tree",
-        "reward": "Wish Ticket (+1 Free Wish)"
+        "objective": "Return to Fischmas 1 Workshop (Winter Village)",
+        "reward": "Wish Ticket (+1 Event Wish)"
       },
       {
         "quest_number": 17,
         "title": "Workshops Past II",
-        "objective": "Teleport to Northstar Castle -> check under bridge right of central tree",
-        "reward": "Companion: Rudolph the Reindeer"
+        "objective": "Find Santa's friend in Fischmas 2 Workshop (Northstar Castle)",
+        "reward": "Rudolph the Reindeer"
       }
     ],
     "workshops": [
@@ -277,14 +295,13 @@
       "name": "1. Under Lv 500 / Under Lv 1000",
       "status_tag": "CONDITIONAL_PICK",
       "core_picks": [
-        "Black Fairy (Lv 650)",
-        "D.R.E.D. (no Lv 1000 gate on wiki; 100% PB3 dup)"
+        "Black Fairy (Lv 650)"
       ],
-      "wish_ticket_pick": "MiguRod (Lv 401 — usable before Lv 500) or Lullaby (Lv 500)",
+      "wish_ticket_pick": "D.R.E.D. (Lv 888 on Wiki; 100% PB3 dup) or MiguRod (Lv 401) / Lullaby (Lv 500/700)",
       "backup_picks": [
         "Noiseform (if D.R.E.D. receives Lv 1000 lock in 2026)"
       ],
-      "level_gate_notes": "Avoid picking Lv 1000 rods (Halibut Harpoon / Astraeus) if locked until Lv 1000 under 2025 Level-Lock precedent.",
+      "level_gate_notes": "Avoid Lv 1000 picks (Halibut Harpoon / Astraeus) if 2025 Level-Lock applies; D.R.E.D. requires Lv 888.",
       "risk_notes": "2026 Level-Lock table not yet published."
     },
     {
@@ -292,14 +309,13 @@
       "name": "2. Mobile / High Ping",
       "status_tag": "CONDITIONAL_PICK",
       "core_picks": [
-        "Astraeus Serenade (Control 0.30 = 60% bar, 10% Instant Catch)",
-        "D.R.E.D. (Control 0.22 = 52% bar, Overdrive lock, 100% PB3 dup)"
+        "Astraeus Serenade (Control 0.30 = 60% bar, 10% Instant Catch)"
       ],
-      "wish_ticket_pick": "SOULREAPER (999.999% Lure, passive 0.5s slashes, no QTE needed)",
+      "wish_ticket_pick": "D.R.E.D. (Control 0.22 = 52% bar, Overdrive, Lv 888) or SOULREAPER (999.999% Lure)",
       "backup_picks": [
         "Polaris Serenade (Control 0.40 = 70% widest bar)"
       ],
-      "level_gate_notes": "Requires Lv 1000 for Astraeus/SOULREAPER/Polaris.",
+      "level_gate_notes": "Requires Lv 1000 for Astraeus/SOULREAPER (Lv 888 for D.R.E.D.).",
       "risk_notes": "Exclude Oppressor (missed Parry stuns 2s & voids mutations) and Wingripper Night (-0.20 Control); watch Black Fairy QTE on touch."
     },
     {
@@ -307,10 +323,9 @@
       "name": "3A. Hardcore Manual PC",
       "status_tag": "CONDITIONAL_PICK",
       "core_picks": [
-        "Halibut Harpoon (Exotic/Rare Bait + Harpoon Gun)",
-        "Black Fairy (highest model C$/h w/ Starforged + Soul Judgement +55%)"
+        "Halibut Harpoon (Exotic Bait + Harpoon Gun)"
       ],
-      "wish_ticket_pick": "D.R.E.D. (100% PB3 dup role missing from Halibut/Black Fairy)",
+      "wish_ticket_pick": "Black Fairy (highest model C$/h + Soul Judgement) or D.R.E.D. (PB3 dup)",
       "backup_picks": [
         "Castbound (0.1s boss slashes)",
         "Oppressor (highest skill ceiling)"
@@ -323,10 +338,9 @@
       "name": "3B. AFK / Low-Input 24/7 (Policy 6.5 Compliant)",
       "status_tag": "CONDITIONAL_PICK",
       "core_picks": [
-        "Astraeus Serenade (60% bar, Instant Catch, zero penalties)",
-        "D.R.E.D. (52% bar, auto-lock, 100% PB3 dup)"
+        "Astraeus Serenade (60% bar, Instant Catch, zero penalties)"
       ],
-      "wish_ticket_pick": "SOULREAPER (0.5s passive slashes + Tombstone + PB3 dup)",
+      "wish_ticket_pick": "SOULREAPER (0.5s passive slashes, Tombstone, PB3 dup) or D.R.E.D.",
       "backup_picks": [
         "Polaris Serenade (70% bar, periodic Quiet fish)"
       ],
@@ -338,14 +352,13 @@
       "name": "4. Anti-Slop Aesthetics + Practical Meta",
       "status_tag": "CONDITIONAL_PICK",
       "core_picks": [
-        "Black Fairy (9.2/10 Silent Hill 2 aesthetic + top C$)",
-        "Astraeus Serenade (9.3/10 Rivière Astrale & Space audio)"
+        "Lullaby (9.5/10 #1 Anti-Slop, Hawaii)"
       ],
-      "wish_ticket_pick": "Halibut Harpoon (Boss & Harpoon Gun) or Lullaby (9.5/10 #1 Anti-Slop)",
+      "wish_ticket_pick": "Astraeus Serenade (9.3/10 Celestial) or Black Fairy (9.2/10 Gothic)",
       "backup_picks": [
         "Polaris Serenade (9.1/10) or permanent Dreambreaker (9.4/10) to save a ticket"
       ],
-      "level_gate_notes": "Balances Gothic (Black Fairy), Celestial (Astraeus), and Boss (Halibut).",
+      "level_gate_notes": "Pairs #1 Anti-Slop aesthetic (Lullaby) with Celestial/Gothic or Halibut Boss utility.",
       "risk_notes": "Avoids rainbow/neon visual clutter that causes eye strain."
     }
   ]

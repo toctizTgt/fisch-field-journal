@@ -140,7 +140,7 @@
         "primary_score": 9.4,
         "availability_state": "UNOBTAINABLE",
         "confidence_grade": "C",
-        "mechanism_pillar": "100% PB3 duplication — unique edge on high-value Hunt/Boss pools",
+        "mechanism_pillar": "100% PB3 duplication \u2014 unique edge on high-value Hunt/Boss pools",
         "notes": "11.16x (Base)"
       },
       {
@@ -508,7 +508,7 @@
         "primary_score": 9.5,
         "availability_state": "UNOBTAINABLE",
         "confidence_grade": "C",
-        "mechanism_pillar": "2.4 / 1.9 / 1.9 / 1.5 / 1.8 — Cohesive nocturne theme, soothing Moonlight Ray for long farms",
+        "mechanism_pillar": "2.4 / 1.9 / 1.9 / 1.5 / 1.8 \u2014 Cohesive nocturne theme, soothing Moonlight Ray for long farms",
         "secondary_score": 7.6
       },
       {
@@ -518,7 +518,7 @@
         "primary_score": 9.4,
         "availability_state": "CONDITIONAL",
         "confidence_grade": "B",
-        "mechanism_pillar": "2.4 / 1.9 / 1.9 / 1.4 / 1.8 — Restrained shadow palette, intentional vignette (Permanent -> do not Wish)",
+        "mechanism_pillar": "2.4 / 1.9 / 1.9 / 1.4 / 1.8 \u2014 Restrained shadow palette, intentional vignette (Permanent -> do not Wish)",
         "secondary_score": 1.8
       },
       {
@@ -528,7 +528,7 @@
         "primary_score": 9.3,
         "availability_state": "UNOBTAINABLE",
         "confidence_grade": "B",
-        "mechanism_pillar": "2.4 / 1.8 / 1.9 / 1.5 / 1.7 — Crisp guitar silhouette, Space music, Rivière Astrale skin",
+        "mechanism_pillar": "2.4 / 1.8 / 1.9 / 1.5 / 1.7 \u2014 Crisp guitar silhouette, Space music, Rivi\u00e8re Astrale skin",
         "secondary_score": 8.9
       },
       {
@@ -538,7 +538,7 @@
         "primary_score": 9.2,
         "availability_state": "UNOBTAINABLE",
         "confidence_grade": "B",
-        "mechanism_pillar": "2.3 / 1.9 / 1.8 / 1.5 / 1.7 — Silent Hill 2 homage (Promise (Reprise)), gothic restraint, The Executioner skin",
+        "mechanism_pillar": "2.3 / 1.9 / 1.8 / 1.5 / 1.7 \u2014 Silent Hill 2 homage (Promise (Reprise)), gothic restraint, The Executioner skin",
         "secondary_score": 9.4
       },
       {
@@ -548,7 +548,7 @@
         "primary_score": 9.1,
         "availability_state": "UNOBTAINABLE",
         "confidence_grade": "C",
-        "mechanism_pillar": "2.3 / 1.8 / 1.8 / 1.4 / 1.8 — Cohesive Serenade guitar lines, clean UI for long AFK",
+        "mechanism_pillar": "2.3 / 1.8 / 1.8 / 1.4 / 1.8 \u2014 Cohesive Serenade guitar lines, clean UI for long AFK",
         "secondary_score": 8.3
       },
       {
@@ -558,7 +558,7 @@
         "primary_score": 9.1,
         "availability_state": "CONDITIONAL",
         "confidence_grade": "B",
-        "mechanism_pillar": "2.3 / 1.8 / 1.8 / 1.5 / 1.7 — Consistent event horizon FX, Platinum Reverie skin w/ DM DOKURO audio (Permanent)",
+        "mechanism_pillar": "2.3 / 1.8 / 1.8 / 1.5 / 1.7 \u2014 Consistent event horizon FX, Platinum Reverie skin w/ DM DOKURO audio (Permanent)",
         "secondary_score": 2.0
       },
       {
@@ -568,7 +568,7 @@
         "primary_score": 8.8,
         "availability_state": "UNOBTAINABLE",
         "confidence_grade": "B",
-        "mechanism_pillar": "2.2 / 1.8 / 1.7 / 1.4 / 1.7 — Distinct scythe silhouette, clean slashes without obscuring catch bar",
+        "mechanism_pillar": "2.2 / 1.8 / 1.7 / 1.4 / 1.7 \u2014 Distinct scythe silhouette, clean slashes without obscuring catch bar",
         "secondary_score": 8.6
       },
       {
@@ -578,7 +578,7 @@
         "primary_score": 8.7,
         "availability_state": "UNOBTAINABLE",
         "confidence_grade": "B",
-        "mechanism_pillar": "2.2 / 1.8 / 1.7 / 1.3 / 1.7 — Crisp Parry feedback, minor deduction for high-stress timing visuals",
+        "mechanism_pillar": "2.2 / 1.8 / 1.7 / 1.3 / 1.7 \u2014 Crisp Parry feedback, minor deduction for high-stress timing visuals",
         "secondary_score": 8.2
       },
       {
@@ -588,7 +588,7 @@
         "primary_score": 8.7,
         "availability_state": "CONDITIONAL",
         "confidence_grade": "B",
-        "mechanism_pillar": "2.2 / 1.8 / 1.8 / 1.3 / 1.6 — Green/brown split-bar design directly tied to mechanics (Permanent)",
+        "mechanism_pillar": "2.2 / 1.8 / 1.8 / 1.3 / 1.6 \u2014 Green/brown split-bar design directly tied to mechanics (Permanent)",
         "secondary_score": 2.1
       },
       {
@@ -598,7 +598,7 @@
         "primary_score": 8.4,
         "availability_state": "UNOBTAINABLE",
         "confidence_grade": "B",
-        "mechanism_pillar": "2.1 / 1.7 / 1.8 / 1.2 / 1.6 — #1 WishValue (9.6/10) via unique Harpoon Gun swap & retired status",
+        "mechanism_pillar": "2.1 / 1.7 / 1.8 / 1.2 / 1.6 \u2014 #1 WishValue (9.6/10) via unique Harpoon Gun swap & retired status",
         "secondary_score": 9.6
       }
     ]
@@ -624,7 +624,7 @@
       "sensitivity_min": 8.75,
       "sensitivity_max": 8.99,
       "wish_value_score": 9.6,
-      "availability_label": "UNOBTAINABLE — #1 Wish Priority"
+      "availability_label": "UNOBTAINABLE \u2014 #1 Wish Priority"
     },
     {
       "rod_id": "black_fairy",
@@ -635,7 +635,7 @@
       "sensitivity_min": 8.68,
       "sensitivity_max": 8.95,
       "wish_value_score": 9.4,
-      "availability_label": "UNOBTAINABLE (v2.14.0) — Top Wish"
+      "availability_label": "UNOBTAINABLE (v2.14.0) \u2014 Top Wish"
     },
     {
       "rod_id": "astraeus_serenade",
@@ -646,7 +646,7 @@
       "sensitivity_min": 8.57,
       "sensitivity_max": 8.89,
       "wish_value_score": 8.9,
-      "availability_label": "UNOBTAINABLE — Top Wish"
+      "availability_label": "UNOBTAINABLE \u2014 Top Wish"
     },
     {
       "rod_id": "d_r_e_d",
@@ -657,7 +657,7 @@
       "sensitivity_min": 8.48,
       "sensitivity_max": 8.78,
       "wish_value_score": 9.3,
-      "availability_label": "UNOBTAINABLE (v2.14.0) — Top Wish"
+      "availability_label": "UNOBTAINABLE (v2.14.0) \u2014 Top Wish"
     },
     {
       "rod_id": "castbound",
@@ -668,7 +668,7 @@
       "sensitivity_min": 8.5,
       "sensitivity_max": 8.82,
       "wish_value_score": 8.8,
-      "availability_label": "UNOBTAINABLE — Top Wish"
+      "availability_label": "UNOBTAINABLE \u2014 Top Wish"
     },
     {
       "rod_id": "soulreaper",
@@ -679,7 +679,7 @@
       "sensitivity_min": 8.39,
       "sensitivity_max": 8.73,
       "wish_value_score": 8.6,
-      "availability_label": "UNOBTAINABLE — Top Wish"
+      "availability_label": "UNOBTAINABLE \u2014 Top Wish"
     },
     {
       "rod_id": "fabulous_rod",
@@ -723,7 +723,7 @@
       "sensitivity_min": 8.12,
       "sensitivity_max": 8.42,
       "wish_value_score": 8.3,
-      "availability_label": "UNOBTAINABLE — Top Wish"
+      "availability_label": "UNOBTAINABLE \u2014 Top Wish"
     },
     {
       "rod_id": "santas_wishkeeper",

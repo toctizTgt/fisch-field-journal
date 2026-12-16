@@ -28,7 +28,7 @@ export const PATCH_TIMELINE_V212_TO_V2142: PatchDeltaEntry[] = [
     version: "v2.14.1.3",
     released_utc: "2026-12-12 UTC",
     core_changes:
-      "Livepatch expanding Personal Aquarium interior capacity (50 -> 150).",
+      "Livepatch expanding Personal Aquarium furniture storage capacity (50 -> 150).",
     meta_impact: "Zero changes to fishing rod stats or availability.",
     evidence_id: "EV-WIKI-214",
   },

@@ -1,17 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import type {
   AuditReport,
   CitationRecord,
   ConflictRecord,
   RejectedSourceRecord,
 } from "@/types";
-import {
-  PATCH_TIMELINE_V212_TO_V2142,
-  SNAPSHOT_FREEZE_DISPLAY,
-} from "@/lib/constants";
-import { VersionChip } from "./badges";
+import { SNAPSHOT_FREEZE_DISPLAY } from "@/lib/constants";
+import { useLanguage } from "@/hooks/useLanguage";
 import { ConflictDiffBox } from "./ConflictDiffBox";
 import { CitationRow } from "./CitationRow";
 
@@ -26,7 +24,7 @@ export function ResearchClient({
   citations: CitationRecord[];
   rejectedSources: RejectedSourceRecord[];
 }) {
-  const [selectedSnapshot, setSelectedSnapshot] = useState("v2.14.2");
+  const { t } = useLanguage();
   const [tierFilter, setTierFilter] = useState("ALL");
 
   const filteredCitations = citations.filter(
@@ -34,84 +32,57 @@ export function ResearchClient({
   );
 
   return (
-    <div className="space-y-8">
-      {/* Header + Immutable Snapshot Selector */}
-      <header className="flex flex-col justify-between gap-4 rounded-2xl border border-slate/25 bg-foam p-5 sm:flex-row sm:items-end">
+    <div className="space-y-7">
+      <header className="flex flex-col justify-between gap-4 rounded-2xl border border-slate/20 bg-foam p-5 sm:flex-row sm:items-center">
         <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-harbor-teal">
-            Provenance, Source Reconciliation &amp; Automated QA
+          <p className="text-xs font-semibold uppercase tracking-wider text-harbor-teal">
+            {t("Nguồn gốc dữ liệu & Kiểm định", "Data Provenance & Automated QA")}
           </p>
-          <h1 className="mt-1 font-display text-[28px] font-bold text-ocean-ink sm:text-[32px]">
-            Research Ledgers, Changelog &amp; QA Scorecard
+          <h1 className="mt-1 font-display text-2xl font-bold text-ocean-ink sm:text-3xl">
+            {t("Nguồn Trích Dẫn & Báo Cáo Kiểm Định", "Research Sources & QA Report")}
           </h1>
-          <p className="mt-1 max-w-3xl text-sm text-slate">
-            Snapshots are strictly versioned and immutable: updating to future
-            patches preserves <code>data/snapshots/v2.14.2/*.json</code> and{" "}
-            <code>data/baseline/45_anchor_rods.json</code> untouched.
+          <p className="mt-1 max-w-2xl text-sm text-slate">
+            {t(
+              `Dữ liệu chuẩn hóa theo Official Fisch Wiki (đóng băng ${SNAPSHOT_FREEZE_DISPLAY}). Mọi xung đột giữa các trang web hướng dẫn đều được ghi nhận minh bạch.`,
+              `Audited against Official Fisch Wiki (snapshot ${SNAPSHOT_FREEZE_DISPLAY}). Any cross-source conflict is surfaced transparently.`
+            )}
           </p>
         </div>
-
-        <div className="space-y-1.5">
-          <label
-            htmlFor="snapshot-selector"
-            className="block font-mono text-xs font-semibold uppercase text-slate"
-          >
-            Immutable Snapshot
-          </label>
-          <select
-            id="snapshot-selector"
-            value={selectedSnapshot}
-            onChange={(e) => setSelectedSnapshot(e.target.value)}
-            className="min-h-[44px] rounded-lg border border-slate/35 bg-parchment px-3 py-2 font-mono text-xs font-semibold text-ocean-ink metric-tabular"
-          >
-            <option value="v2.14.2">
-              v2.14.2 · {SNAPSHOT_FREEZE_DISPLAY} (Active)
-            </option>
-            <option value="baseline_45">
-              45_anchor_rods (v2.12.0 Anchor Baseline)
-            </option>
-          </select>
-        </div>
+        <Link
+          href="/updates"
+          className="inline-flex min-h-[42px] shrink-0 items-center justify-center rounded-xl bg-harbor-teal px-4 py-2 text-xs font-semibold text-foam hover:bg-ocean-ink"
+        >
+          {t("Xem Nhật ký Update →", "View Update Log →")}
+        </Link>
       </header>
 
-      {selectedSnapshot === "baseline_45" && (
-        <div className="rounded-xl border border-sea-glass bg-foam p-4 text-xs text-ocean-ink">
-          <VersionChip version="2.12.0-anchor" label="45/45 Immutable Baseline" />
-          <p className="mt-2">
-            All 45 Anchor Baseline rods (Group A: {audit.baseline_45_counts.A}, B:{" "}
-            {audit.baseline_45_counts.B}, C: {audit.baseline_45_counts.C}, D:{" "}
-            {audit.baseline_45_counts.D}) retain their original{" "}
-            <code>baseline_input_value</code> fields alongside verified v2.14.2
-            deltas inside <code>data/baseline/45_anchor_rods.json</code>.
-          </p>
-        </div>
-      )}
-
-      {/* Live Automated 11-Rule QA Scorecard from AUDIT_REPORT_v2.14.2.json */}
+      {/* Automated 11-Rule QA Scorecard */}
       <section
         id="qa-scorecard"
-        className="rounded-2xl border border-slate/25 bg-foam p-5 shadow-sm"
+        className="rounded-2xl border border-slate/20 bg-foam p-5 shadow-sm"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-display text-lg font-bold text-ocean-ink sm:text-xl">
-              Automated 11-Rule QA Scorecard (AUDIT_REPORT_v{audit.snapshot_version}.json)
+            <h2 className="font-display text-lg font-bold text-ocean-ink">
+              {t("Kiểm định tự động 11 quy tắc QA", "11-Rule Automated QA Scorecard")}
             </h2>
-            <p className="metric-tabular font-mono text-xs text-slate">
-              Audited at {audit.audited_at} · Critical Failures:{" "}
-              <strong>{audit.critical_failures}</strong> · Excluded Weapons
-              Absent: <strong>{String(audit.excluded_weapons_absent)}</strong>
+            <p className="metric-tabular text-xs text-slate">
+              {t(
+                `Lỗi nghiêm trọng: ${audit.critical_failures} · Cần đang mở đã xác minh 5 chỉ số: ${audit.fully_verified_active_count}/${audit.active_reconciled_count}`,
+                `Critical Failures: ${audit.critical_failures} · 5-Stat Verified Active Rods: ${audit.fully_verified_active_count}/${audit.active_reconciled_count}`
+              )}
             </p>
           </div>
           <span
-            className={`rounded-lg border px-3 py-1.5 font-mono text-xs font-bold metric-tabular ${
+            className={`rounded-full px-3 py-1 text-xs font-semibold ${
               audit.publish_100plus_badge
-                ? "border-harbor-teal bg-harbor-teal text-foam"
-                : "border-brass bg-brass/15 text-ocean-ink"
+                ? "bg-harbor-teal text-foam"
+                : "bg-brass/20 text-ocean-ink"
             }`}
           >
-            publish_100plus_badge: {String(audit.publish_100plus_badge)} (
-            {audit.fully_verified_active_count}/101 5-stat verified)
+            {audit.publish_100plus_badge
+              ? t(`✓ Đạt chuẩn (${audit.fully_verified_active_count} cần verified)`, `✓ Verified (${audit.fully_verified_active_count} rods)`)
+              : `${audit.fully_verified_active_count}/101`}
           </span>
         </div>
 
@@ -119,74 +90,44 @@ export function ResearchClient({
           {audit.rules.map((r, i) => (
             <div
               key={r.rule}
-              className="flex items-start justify-between gap-3 rounded-xl border border-slate/20 bg-parchment p-3.5 text-xs"
+              className="flex items-start justify-between gap-3 rounded-xl border border-slate/15 bg-parchment p-3.5 text-xs"
             >
               <div className="min-w-0">
                 <p className="font-mono font-bold text-ocean-ink">
                   {i + 1}. {r.rule}
                 </p>
-                <p className="metric-tabular mt-0.5 font-mono text-slate">
-                  Checked: {r.checked_count} · Violations: {r.violation_count} ·
-                  Severity: {r.severity}
+                <p className="metric-tabular mt-0.5 text-slate">
+                  {t("Kiểm tra:", "Checked:")} {r.checked_count} · {t("Vi phạm:", "Violations:")} {r.violation_count}
                 </p>
                 {r.details.length > 0 && (
-                  <p className="mt-1 break-words font-mono text-slate">
+                  <p className="mt-1 break-words font-mono text-[11px] text-slate">
                     {r.details.join(" | ")}
                   </p>
                 )}
               </div>
               <span
-                className={`shrink-0 rounded border px-2 py-0.5 font-mono font-bold ${
-                  r.passed
-                    ? "border-harbor-teal/40 bg-harbor-teal/10 text-harbor-teal"
-                    : "border-coral bg-coral/15 text-coral"
+                className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold ${
+                  r.passed ? "bg-harbor-teal/15 text-harbor-teal" : "bg-coral/15 text-coral"
                 }`}
               >
-                {r.passed ? "✓ PASS" : "✕ FAIL"}
+                {r.passed ? "PASS" : "FAIL"}
               </span>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Patch Timeline (v2.12.0 -> v2.14.2) */}
-      <section className="space-y-3">
-        <h2 className="font-display text-lg font-bold text-ocean-ink sm:text-xl">
-          Executive Patch Delta Timeline (v2.12.0 → v2.14.2)
-        </h2>
-        <div className="space-y-3">
-          {PATCH_TIMELINE_V212_TO_V2142.map((entry) => (
-            <article
-              key={entry.version}
-              className="rounded-xl border border-slate/20 bg-foam p-4"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded border border-harbor-teal/40 bg-parchment px-2.5 py-0.5 font-mono text-xs font-bold text-ocean-ink metric-tabular">
-                  {entry.version}
-                </span>
-                <span className="metric-tabular font-mono text-xs text-slate">
-                  {entry.released_utc} · {entry.evidence_id}
-                </span>
-              </div>
-              <p className="mt-2 text-sm text-ocean-ink">{entry.core_changes}</p>
-              <p className="mt-1 text-xs text-slate">
-                <strong className="text-ocean-ink">Meta &amp; Audit Impact:</strong>{" "}
-                {entry.meta_impact}
-              </p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* Source Conflict Ledger (All 8 Conflicts CF-01..CF-08) */}
+      {/* Conflicts */}
       <section className="space-y-4">
         <div>
-          <h2 className="font-display text-lg font-bold text-ocean-ink sm:text-xl">
-            Source Conflict Ledger ({conflicts.length} Documented Conflicts: CF-01 to CF-08)
+          <h2 className="font-display text-lg font-bold text-ocean-ink">
+            {t(`Các điểm lệch giữa nguồn Wiki & Hướng dẫn (${conflicts.length})`, `Documented Source Conflicts (${conflicts.length})`)}
           </h2>
           <p className="text-xs text-slate">
-            Discrepancies between primary wiki pages, older templates, and
-            community guides are never silently overwritten.
+            {t(
+              "Khi Wiki chính thức và các trang hướng dẫn ghi khác nhau, hệ thống ưu tiên Official Wiki và giữ đối chiếu bên dưới.",
+              "Official Fisch Wiki takes precedence while differences remain documented below."
+            )}
           </p>
         </div>
         <div className="grid grid-cols-1 gap-4">
@@ -196,31 +137,30 @@ export function ResearchClient({
         </div>
       </section>
 
-      {/* Citation Ledger */}
+      {/* Citations */}
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display text-lg font-bold text-ocean-ink sm:text-xl">
-            Verified Citation Ledger ({filteredCitations.length} of{" "}
-            {citations.length} Sources)
+          <h2 className="font-display text-lg font-bold text-ocean-ink">
+            {t(`Danh sách nguồn tham chiếu (${filteredCitations.length}/${citations.length})`, `Citation Ledger (${filteredCitations.length}/${citations.length})`)}
           </h2>
           <div className="flex flex-wrap gap-1.5">
             {[
-              { id: "ALL", label: "All Tiers" },
-              { id: "TIER_1_OFFICIAL_WIKI", label: "Tier 1 Wiki" },
-              { id: "TIER_3_AGGREGATOR", label: "Tier 3 Guides" },
-              { id: "TIER_4_COMMUNITY", label: "Tier 4 Community" },
-            ].map((t) => (
+              { id: "ALL", label: t("Tất cả", "All") },
+              { id: "TIER_1_OFFICIAL_WIKI", label: "Official Wiki" },
+              { id: "TIER_3_AGGREGATOR", label: t("Trang hướng dẫn", "Guides") },
+              { id: "TIER_4_COMMUNITY", label: t("Cộng đồng", "Community") },
+            ].map((tb) => (
               <button
-                key={t.id}
+                key={tb.id}
                 type="button"
-                onClick={() => setTierFilter(t.id)}
-                className={`min-h-[40px] rounded-lg px-3 py-1.5 text-xs font-semibold ${
-                  tierFilter === t.id
+                onClick={() => setTierFilter(tb.id)}
+                className={`min-h-[36px] rounded-xl px-3 py-1 text-xs font-semibold ${
+                  tierFilter === tb.id
                     ? "bg-harbor-teal text-foam"
-                    : "border border-slate/30 bg-foam text-ocean-ink"
+                    : "border border-slate/25 bg-foam text-ocean-ink"
                 }`}
               >
-                {t.label}
+                {tb.label}
               </button>
             ))}
           </div>
@@ -232,33 +172,27 @@ export function ResearchClient({
         </div>
       </section>
 
-      {/* Rejected-Source Ledger */}
-      <section className="rounded-2xl border-2 border-coral bg-foam p-5">
-        <h2 className="font-display text-lg font-bold text-ocean-ink sm:text-xl">
-          Rejected-Source Quarantine Ledger ({rejectedSources.length})
+      {/* Rejected Sources */}
+      <section className="rounded-2xl border border-coral/60 bg-foam p-5">
+        <h2 className="font-display text-lg font-bold text-ocean-ink">
+          {t(`Nguồn bị loại bỏ (${rejectedSources.length})`, `Rejected Sources (${rejectedSources.length})`)}
         </h2>
         <p className="mt-1 text-xs text-slate">
-          Sources excluded from active rod counts, Wish ticket rules, and
-          economic benchmarks due to staleness, unreachable domains, false
-          obtainability claims, or Policy 6.5 violations.
+          {t(
+            "Các trang web đưa thông tin sai lệch hoặc domain đã chết sẽ không được dùng để tính số liệu.",
+            "Stale or inaccurate aggregators excluded from counts and calculations."
+          )}
         </p>
         <div className="mt-4 space-y-3">
           {rejectedSources.map((rej) => (
-            <article
-              key={rej.source_id}
-              className="rounded-xl border border-coral/50 bg-parchment p-4"
-            >
+            <article key={rej.source_id} className="rounded-xl border border-coral/35 bg-parchment p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-display text-sm font-bold text-ocean-ink">
-                  ✕ {rej.name}
-                </span>
-                <span className="rounded border border-coral bg-coral/15 px-2 py-0.5 font-mono text-xs font-semibold text-ocean-ink">
+                <span className="font-display text-sm font-bold text-ocean-ink">✕ {rej.name}</span>
+                <span className="rounded-full bg-coral/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-ocean-ink">
                   {rej.reason_code}
                 </span>
               </div>
-              <p className="mt-1 break-all font-mono text-xs text-slate">
-                {rej.url}
-              </p>
+              <p className="mt-1 break-all font-mono text-xs text-slate">{rej.url}</p>
               <p className="mt-1.5 text-xs text-ocean-ink">{rej.reason_detail}</p>
             </article>
           ))}

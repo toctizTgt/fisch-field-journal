@@ -116,7 +116,7 @@ export interface StatSnapshot {
   lure_speed: SourcedMetric<number | "inf">;
   luck: SourcedMetric<number>;
   control: SourcedMetric<number>;
-  resilience: SourcedMetric<number>;
+  resilience: SourcedMetric<number | "inf">;
   max_weight: SourcedMetric<number | "inf">;
   durability?: SourcedMetric<number>;
   line_distance?: SourcedMetric<number>;

@@ -24,7 +24,7 @@ describe("Data Audit & 285-Rod Snapshot Integrity (v2.14.2)", () => {
     const fischmasClaim = wishkeeper?.mechanic_claims.find(
       (m) => m.id === "sw_fischmas_enc"
     );
-    expect(fischmasClaim?.evidence_status).toBe("UNVERIFIED_COMMUNITY_EST");
+    expect(fischmasClaim?.evidence_status).toBe("VERIFIED_PRIMARY");
 
     const giftRod = bundle.rods.find((r) => r.rod_id === "gift_rod");
     expect(giftRod?.availability_state).toBe("SCHEDULED");
@@ -33,7 +33,23 @@ describe("Data Audit & 285-Rod Snapshot Integrity (v2.14.2)", () => {
     const twisted = bundle.enchants.enchants.find(
       (e) => e.enchant_id === "twisted"
     );
-    expect(twisted?.effects.progress_speed).toBe("NOT_PUBLISHED");
+    expect(twisted?.effects.progress_speed).toBe(30);
+    expect(twisted?.effects.control).toBe(-0.1);
+
+    const masterline = bundle.rods.find((r) => r.rod_id === "masterline_rod");
+    expect(masterline?.stats_snapshot.luck.value).toBe(350);
+    expect(bundle.rods.find((r) => r.rod_id === "auric_rod")?.canonical_name).toBe("Auric Rod");
+    expect(bundle.rods.some((r) => r.rod_id.startsWith("unextracted_archive_rod_"))).toBe(false);
+    expect(bundle.rods.find((r) => r.rod_id === "soulseamed_felina")?.availability_state).toBe("CONDITIONAL");
+
+    expect(bundle.wishEligibility.precedent_2025.free_wishes_per_account).toBe(1);
+    expect(bundle.wishEligibility.blacklist).toHaveLength(11);
+    expect(bundle.wishEligibility.blacklist.some((b) => b.rod_id === "nilcaster")).toBe(true);
+    expect(bundle.wishEligibility.blacklist.some((b) => b.rod_id === "rose_rend")).toBe(true);
+
+    expect(
+      bundle.enchants.enchants.filter((e) => e.slot_type === "AFFIX_LIMITED_PILLAR")
+    ).toHaveLength(10);
   });
 
   it("passes all 11 QA rules on the live snapshot and exports AUDIT_REPORT_v2.14.2.json", () => {
@@ -43,8 +59,8 @@ describe("Data Audit & 285-Rod Snapshot Integrity (v2.14.2)", () => {
     expect(report.active_reconciled_count).toBe(159);
     expect(report.counts_by_availability_state).toEqual({
       AVAILABLE_NOW: 128,
-      CONDITIONAL: 23,
-      EVENT_ACTIVE: 8,
+      CONDITIONAL: 24,
+      EVENT_ACTIVE: 7,
       ROTATION_ACTIVE: 0,
       UNOBTAINABLE: 109,
       CONFLICTED: 10,
@@ -59,7 +75,7 @@ describe("Data Audit & 285-Rod Snapshot Integrity (v2.14.2)", () => {
       C: 10,
       D: 5,
     });
-    expect(report.publish_100plus_badge).toBe(false);
+    expect(report.publish_100plus_badge).toBe(true);
     expect(report.rules).toHaveLength(11);
     for (const rule of report.rules) {
       if (rule.severity === "critical") {

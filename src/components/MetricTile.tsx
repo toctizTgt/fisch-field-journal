@@ -1,6 +1,8 @@
+"use client";
+
 import React from "react";
 import type { MissingSentinel, SourcedMetric } from "@/types";
-import { ConfidenceBadge } from "./badges";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const SENTINELS = new Set<string>([
   "UNKNOWN",
@@ -13,11 +15,14 @@ export function formatMetricValue(
   val: number | string | MissingSentinel,
   unit: string
 ): string {
+  if (val === "UNKNOWN") return "—";
   if (typeof val === "string" && SENTINELS.has(val)) {
     return val;
   }
   if (val === "inf") {
-    return unit === "infkg" || unit === "kg" ? "∞ kg" : "∞";
+    if (unit === "infkg" || unit === "kg") return "∞ kg";
+    if (unit === "%") return "∞%";
+    return "∞";
   }
   if (typeof val === "number") {
     if (val <= -900000 && unit === "%") {
@@ -30,7 +35,9 @@ export function formatMetricValue(
       return `${val.toLocaleString("en-US")} kg`;
     }
     if (unit === "decimal") {
-      return val >= 0 ? val.toFixed(2).replace(/\.?0+$/, (m) => (m.length === 3 ? ".00" : m)) : val.toString();
+      return val >= 0
+        ? val.toFixed(2).replace(/\.?0+$/, (m) => (m.length === 3 ? ".00" : m))
+        : val.toString();
     }
     return `${val.toLocaleString("en-US")}${unit ? ` ${unit}` : ""}`;
   }
@@ -48,6 +55,7 @@ export function MetricTile({
   showBaselineDelta?: boolean;
   compact?: boolean;
 }) {
+  const { t } = useLanguage();
   const isSentinel =
     typeof metric.value === "string" && SENTINELS.has(metric.value);
   const hasBaselineDiff =
@@ -64,10 +72,12 @@ export function MetricTile({
       }`}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium uppercase tracking-wider text-slate">
-          {label}
-        </span>
-        {!compact && <ConfidenceBadge grade={metric.confidence_grade} />}
+        <span className="text-xs font-semibold text-slate">{label}</span>
+        {isEst && !isSentinel && (
+          <span className="rounded-full border border-brass/45 bg-brass/15 px-2 py-0.5 text-[11px] font-medium text-ocean-ink">
+            {t("Tham khảo", "Guide Est.")}
+          </span>
+        )}
       </div>
       <div className="mt-1.5 flex flex-wrap items-baseline gap-2">
         <span
@@ -77,18 +87,14 @@ export function MetricTile({
         >
           {formatMetricValue(metric.value, metric.unit)}
         </span>
-        {isEst && !isSentinel && (
-          <span className="rounded border border-brass/50 bg-brass/15 px-1.5 py-0.5 font-mono text-xs text-ocean-ink">
-            Est.
-          </span>
-        )}
       </div>
       {hasBaselineDiff && (
-        <div className="mt-2 flex items-center gap-1.5 rounded border border-sea-glass/60 bg-sea-glass/15 px-2 py-1 font-mono text-xs text-ocean-ink metric-tabular">
+        <div className="mt-2 flex items-center gap-1.5 rounded-lg border border-sea-glass/50 bg-sea-glass/15 px-2.5 py-1 font-mono text-xs text-ocean-ink metric-tabular">
           <span aria-hidden="true">Δ</span>
           <span>
-            Baseline {formatMetricValue(metric.baseline_input_value!, metric.unit)}{" "}
-            → {formatMetricValue(metric.value, metric.unit)}
+            {t("Cũ", "Was")}{" "}
+            {formatMetricValue(metric.baseline_input_value!, metric.unit)} →{" "}
+            {formatMetricValue(metric.value, metric.unit)}
           </span>
         </div>
       )}

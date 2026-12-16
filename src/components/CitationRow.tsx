@@ -1,24 +1,28 @@
+"use client";
+
 import React from "react";
 import type { CitationRecord } from "@/types";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export function CitationRow({ citation }: { citation: CitationRecord }) {
+  const { t } = useLanguage();
   const tierLabel =
     citation.tier === "TIER_1_OFFICIAL_WIKI"
-      ? "Tier 1 · Official Wiki"
+      ? t("Mức 1 · Official Wiki", "Tier 1 · Official Wiki")
       : citation.tier === "TIER_2_PRIMARY_PATCH"
-      ? "Tier 2 · Primary Patch"
+      ? t("Mức 2 · Patch Notes", "Tier 2 · Primary Patch")
       : citation.tier === "TIER_3_AGGREGATOR"
-      ? "Tier 3 · Cross-Check Guide"
-      : "Tier 4 · Community";
+      ? t("Mức 3 · Hướng dẫn tham khảo", "Tier 3 · Guide Cross-Check")
+      : t("Mức 4 · Cộng đồng", "Tier 4 · Community");
 
   return (
-    <article className="rounded-xl border border-slate/20 bg-foam p-4">
+    <article className="rounded-2xl border border-slate/20 bg-foam p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="rounded border border-harbor-teal/35 bg-parchment px-2 py-0.5 font-mono text-xs font-semibold text-harbor-teal">
+        <span className="rounded-full border border-harbor-teal/30 bg-parchment px-2.5 py-0.5 text-xs font-semibold text-harbor-teal">
           {citation.evidence_id} · {tierLabel}
         </span>
         <span className="metric-tabular font-mono text-xs text-slate">
-          Updated {citation.updated_at.slice(0, 10)} · Scope {citation.version_scope}
+          {citation.updated_at.slice(0, 10)} · {citation.version_scope}
         </span>
       </div>
       <h4 className="mt-2 text-sm font-semibold text-ocean-ink">
@@ -38,7 +42,7 @@ export function CitationRow({ citation }: { citation: CitationRecord }) {
           {citation.supported_claims.map((claim) => (
             <span
               key={claim}
-              className="rounded border border-slate/20 bg-parchment px-2 py-0.5 text-xs text-slate"
+              className="rounded-full border border-slate/20 bg-parchment px-2.5 py-0.5 text-xs text-slate"
             >
               {claim}
             </span>

@@ -5,7 +5,7 @@
     "field": "availability_state",
     "source_a": {
       "label": "Template:Fishing_Rod_Table & BloxGuidesGG",
-      "value": "✓ / Yes (2026-12-12)",
+      "value": "\u2713 / Yes (2026-12-12)",
       "date": "2026-12-12",
       "url": "https://fischipedia.org/wiki/Template:Fishing_Rod_Table"
     },
@@ -66,7 +66,7 @@
     },
     "impact_analysis": "Mislabels patch version and mixes non-rod weapons into rod totals.",
     "resolution_rule": "Pin v2.14.0-v2.14.2 and 7 Fischmas 3 rods; exclude non-rod weapons.",
-    "resolved_display_value": "v2.14.2 (7 Fischmas 3 rods; 4 non-rod weapons excluded)",
+    "resolved_display_value": "v2.14.2 (7 Fischmas 3 rods; 3 non-rod weapons excluded)",
     "evidence_ids": [
       "EV-WIKI-214",
       "EV-WIKI-212",
@@ -108,12 +108,12 @@
       "url": "https://fischipedia.org/wiki/Northstar_Line"
     },
     "source_b": {
-      "label": "fischipedia.org/wiki/Santa's_Factory & Beebom",
+      "label": "fischipedia.org/wiki/Fischmas_3 & Beebom",
       "value": "GPS 17525, 141, -14298 at Snowfall Village / Winter Village",
       "date": "2026-12-14"
     },
     "impact_analysis": "Players may look in the wrong Fischmas zone during limited Borealis weather.",
-    "resolution_rule": "Display both locations side-by-side on Rod Detail with CONFLICTED — VERIFY IN-GAME badge.",
+    "resolution_rule": "Display both locations side-by-side on Rod Detail with CONFLICTED \u2014 VERIFY IN-GAME badge.",
     "resolved_display_value": "Tinsel Timberlands vs Snowfall Village (GPS 17525, 141, -14298)",
     "evidence_ids": [
       "EV-WIKI-NORTHSTAR-LINE",
@@ -125,10 +125,10 @@
     "entity": "Candy Cane-Clobber",
     "field": "peppermints_cost",
     "source_a": {
-      "label": "fischipedia.org/wiki/Santa's_Factory, Beebom, DroidFeats",
+      "label": "fischipedia.org/wiki/Fischmas_3, Beebom, DroidFeats",
       "value": "20,000 Peppermints",
       "date": "2026-12-14",
-      "url": "https://beebom.com/fisch-candy-cane-clobber-rod/"
+      "url": "https://fischipedia.org/wiki/Fischmas_3"
     },
     "source_b": {
       "label": "r/FischRoblox community reports",
@@ -139,6 +139,7 @@
     "resolution_rule": "Display 20,000 Peppermints as baseline with community note citing 18,000 discounted price.",
     "resolved_display_value": "20,000 Peppermints (18,000 community note)",
     "evidence_ids": [
+      "EV-WIKI-FISCHMAS3",
       "EV-GUIDE-CANDY-CLOBBER",
       "EV-REDDIT-FISCHMAS"
     ]

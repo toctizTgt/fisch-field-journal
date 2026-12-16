@@ -145,7 +145,7 @@ export const StatSnapshotSchema = z.object({
   lure_speed: createSourcedMetricSchema(z.union([z.number(), z.literal("inf")])),
   luck: createSourcedMetricSchema(z.number()),
   control: createSourcedMetricSchema(z.number()),
-  resilience: createSourcedMetricSchema(z.number()),
+  resilience: createSourcedMetricSchema(z.union([z.number(), z.literal("inf")])),
   max_weight: createSourcedMetricSchema(z.union([z.number(), z.literal("inf")])),
   durability: createSourcedMetricSchema(z.number()).optional(),
   line_distance: createSourcedMetricSchema(z.number()).optional(),

@@ -43,7 +43,7 @@
     "version_scope": "v2.14.2",
     "supported_claims": [
       "Total 285 rods",
-      "4 excluded non-rod weapons",
+      "3 excluded non-rod weapons (2 Harpoon Guns + 1 Spear)",
       "Base stats"
     ]
   },
@@ -57,7 +57,7 @@
     "accessed_at": "2026-12-15T08:45:00+07:00",
     "version_scope": "v2.14.2",
     "supported_claims": [
-      "173 Obtainable category pages",
+      "174 Obtainable category pages",
       "159 reconciled active rods"
     ]
   },
@@ -164,7 +164,7 @@
     "supported_claims": [
       "Flurry of Stars",
       "10% Instant Catch",
-      "Rivière Astrale Mastery"
+      "Rivi\u00e8re Astrale Mastery"
     ]
   },
   {
@@ -337,7 +337,7 @@
     "url": "https://fischipedia.org/wiki/Gifted",
     "updated_at": "2026-12-14T00:00:00Z",
     "accessed_at": "2026-12-15T08:45:00+07:00",
-    "version_scope": "v2.14.2",
+    "version_scope": "v2.12.1",
     "supported_claims": [
       "Gift Rod Advent Day 25 (Dec 25, 2026)",
       "Gifted 2.5x"
@@ -704,6 +704,21 @@
       "Gumdrop 1/400 & 1/1000 drop rates",
       "CF-06 18k note",
       "Santa's Wish not yet live"
+    ]
+  },
+  {
+    "evidence_id": "EV-WIKI-WISHKEEPER",
+    "tier": "TIER_1_OFFICIAL_WIKI",
+    "title": "Santa's Wishkeeper - Official Fisch Wiki",
+    "publisher": "Official Fisch Wiki (Miraheze)",
+    "url": "https://fischipedia.org/wiki/Santa%27s_Wishkeeper",
+    "updated_at": "2026-12-14T00:00:00Z",
+    "accessed_at": "2026-12-15T08:45:00+07:00",
+    "version_scope": "v2.14.0",
+    "supported_claims": [
+      "+2% Progress outside bar",
+      "+3% Miraculous & 1.07x Weight per on-bar Present",
+      "Fischmas Enchantments are 50% stronger"
     ]
   }
 ]

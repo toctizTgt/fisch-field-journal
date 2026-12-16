@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import type {
   AvailabilityState,
@@ -6,54 +8,52 @@ import type {
   PlayerReadiness,
   WishEligibility,
 } from "@/types";
+import { useLanguage } from "@/hooks/useLanguage";
+import {
+  AVAILABILITY_LABELS,
+  EVIDENCE_LABELS,
+  READINESS_LABELS,
+  WISH_LABELS,
+} from "@/lib/i18n";
 
-const AVAILABILITY_META: Record<
+const AVAILABILITY_STYLE: Record<
   AvailabilityState,
-  { label: string; classes: string; icon: "check" | "star" | "lock" | "clock" | "warn" | "archive" | "help" }
+  { classes: string; icon: "check" | "star" | "lock" | "clock" | "warn" | "archive" | "help" }
 > = {
   AVAILABLE_NOW: {
-    label: "Available Now",
-    classes: "border-harbor-teal/40 bg-harbor-teal/10 text-harbor-teal",
+    classes: "border-harbor-teal/35 bg-harbor-teal/10 text-harbor-teal",
     icon: "check",
   },
   EVENT_ACTIVE: {
-    label: "Event Active",
-    classes: "border-brass/50 bg-brass/15 text-ocean-ink",
+    classes: "border-brass/45 bg-brass/15 text-ocean-ink",
     icon: "star",
   },
   ROTATION_ACTIVE: {
-    label: "Rotation Active",
-    classes: "border-brass/50 bg-brass/15 text-ocean-ink",
+    classes: "border-brass/45 bg-brass/15 text-ocean-ink",
     icon: "clock",
   },
   CONDITIONAL: {
-    label: "Conditional Gate",
-    classes: "border-harbor-teal/35 bg-foam text-ocean-ink",
+    classes: "border-harbor-teal/30 bg-parchment text-ocean-ink",
     icon: "lock",
   },
   SCHEDULED: {
-    label: "Scheduled (25 Dec)",
-    classes: "border-brass/45 bg-parchment text-ocean-ink",
+    classes: "border-brass/40 bg-parchment text-ocean-ink",
     icon: "clock",
   },
   CONFLICTED: {
-    label: "Conflicted",
-    classes: "border-coral bg-coral/15 text-ocean-ink",
+    classes: "border-coral/70 bg-coral/12 text-ocean-ink",
     icon: "warn",
   },
   OWNED_ONLY: {
-    label: "Owned / Exclusive",
-    classes: "border-slate/40 bg-parchment text-slate",
+    classes: "border-slate/30 bg-parchment text-slate",
     icon: "lock",
   },
   UNOBTAINABLE: {
-    label: "Retired / Unobtainable",
-    classes: "border-slate/35 bg-parchment text-slate",
+    classes: "border-slate/25 bg-parchment text-slate",
     icon: "archive",
   },
   UNKNOWN: {
-    label: "Unknown Window",
-    classes: "border-slate/40 bg-parchment text-slate",
+    classes: "border-slate/30 bg-parchment text-slate",
     icon: "help",
   },
 };
@@ -106,113 +106,114 @@ function StatusIcon({ kind }: { kind: string }) {
 }
 
 export function AvailabilityBadge({ state }: { state: AvailabilityState }) {
-  const meta = AVAILABILITY_META[state];
+  const { lang } = useLanguage();
+  const style = AVAILABILITY_STYLE[state];
+  const label = AVAILABILITY_LABELS[state][lang];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs font-medium ${meta.classes}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${style.classes}`}
     >
-      <StatusIcon kind={meta.icon} />
-      <span>{meta.label}</span>
+      <StatusIcon kind={style.icon} />
+      <span>{label}</span>
     </span>
   );
 }
 
 export function WishBadge({ eligibility }: { eligibility: WishEligibility }) {
+  const { lang } = useLanguage();
+  const label = WISH_LABELS[eligibility][lang];
+
   if (eligibility === "CONFIRMED_BLACKLISTED") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-md border border-coral bg-coral/15 px-2.5 py-1 font-mono text-xs font-semibold text-ocean-ink">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-coral/70 bg-coral/12 px-2.5 py-0.5 text-xs font-semibold text-ocean-ink">
         <StatusIcon kind="warn" />
-        <span>BLACKLISTED</span>
+        <span>{label}</span>
       </span>
     );
   }
   if (eligibility === "CONFIRMED_ELIGIBLE") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-md border border-harbor-teal/40 bg-harbor-teal/10 px-2.5 py-1 font-mono text-xs font-medium text-harbor-teal">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-harbor-teal/35 bg-harbor-teal/10 px-2.5 py-0.5 text-xs font-semibold text-harbor-teal">
         <StatusIcon kind="check" />
-        <span>Confirmed Eligible</span>
+        <span>{label}</span>
       </span>
     );
   }
   if (eligibility === "PROBABLE_ELIGIBLE") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-md border border-brass/50 bg-brass/15 px-2.5 py-1 font-mono text-xs font-medium text-ocean-ink">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-brass/45 bg-brass/15 px-2.5 py-0.5 text-xs font-semibold text-ocean-ink">
         <StatusIcon kind="star" />
-        <span>Conditional Pick (Probable)</span>
+        <span>{label}</span>
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-md border border-slate/30 bg-parchment px-2.5 py-1 font-mono text-xs text-slate">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-slate/25 bg-parchment px-2.5 py-0.5 text-xs font-medium text-slate">
       <StatusIcon kind="help" />
-      <span>Unconfirmed / Untested</span>
+      <span>{label}</span>
     </span>
   );
 }
 
-const EVIDENCE_META: Record<
+const EVIDENCE_STYLE: Record<
   EvidenceStatus,
-  { label: string; classes: string; icon: string }
+  { classes: string; icon: string }
 > = {
   VERIFIED_PRIMARY: {
-    label: "Verified Primary",
-    classes: "border-harbor-teal/40 bg-harbor-teal/10 text-harbor-teal",
+    classes: "border-harbor-teal/35 bg-harbor-teal/10 text-harbor-teal",
     icon: "check",
   },
   VERIFIED_CROSS_SOURCE: {
-    label: "Cross-Source Verified",
-    classes: "border-harbor-teal/30 bg-foam text-ocean-ink",
+    classes: "border-harbor-teal/30 bg-parchment text-ocean-ink",
     icon: "check",
   },
   COMMUNITY_TEST: {
-    label: "Community Test",
     classes: "border-brass/45 bg-brass/10 text-ocean-ink",
     icon: "clock",
   },
   UNVERIFIED_COMMUNITY_EST: {
-    label: "Unverified Community Est.",
-    classes: "border-coral/70 bg-coral/10 text-ocean-ink",
+    classes: "border-coral/60 bg-coral/10 text-ocean-ink",
     icon: "warn",
   },
   CONFLICTED: {
-    label: "Conflicted Sources",
     classes: "border-coral bg-coral/15 text-ocean-ink",
     icon: "warn",
   },
   NOT_APPLICABLE_OR_UNKNOWN: {
-    label: "Unextracted / Unknown",
-    classes: "border-slate/30 bg-parchment text-slate",
+    classes: "border-slate/25 bg-parchment text-slate",
     icon: "help",
   },
 };
 
 export function EvidenceBadge({ status }: { status: EvidenceStatus }) {
-  const meta = EVIDENCE_META[status];
+  const { lang } = useLanguage();
+  const style = EVIDENCE_STYLE[status];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 font-mono text-xs ${meta.classes}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${style.classes}`}
     >
-      <StatusIcon kind={meta.icon} />
-      <span>{meta.label}</span>
+      <StatusIcon kind={style.icon} />
+      <span>{EVIDENCE_LABELS[status][lang]}</span>
     </span>
   );
 }
 
 export function ConfidenceBadge({ grade }: { grade: ConfidenceGrade }) {
+  const { t } = useLanguage();
   const classes =
     grade === "A"
-      ? "border-harbor-teal/45 bg-harbor-teal/15 text-ocean-ink"
+      ? "border-harbor-teal/40 bg-harbor-teal/15 text-ocean-ink"
       : grade === "B"
-      ? "border-harbor-teal/30 bg-foam text-ocean-ink"
+      ? "border-harbor-teal/25 bg-parchment text-ocean-ink"
       : grade === "C"
       ? "border-brass/45 bg-brass/10 text-ocean-ink"
-      : "border-slate/35 bg-parchment text-slate";
+      : "border-slate/30 bg-parchment text-slate";
   return (
     <span
-      title={`Evidence Confidence Grade ${grade}`}
-      className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 font-mono text-xs font-semibold metric-tabular ${classes}`}
+      title={t(`Độ tin cậy dữ liệu mức ${grade}`, `Data confidence grade ${grade}`)}
+      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-xs font-semibold metric-tabular ${classes}`}
     >
-      <span>Grade {grade}</span>
+      <span>{grade}</span>
     </span>
   );
 }
@@ -225,7 +226,7 @@ export function VersionChip({
   label?: string;
 }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-md border border-sea-glass/50 bg-abyss px-2.5 py-1 font-mono text-xs font-medium text-foam metric-tabular">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-sea-glass/50 bg-abyss px-2.5 py-1 font-mono text-xs font-medium text-foam metric-tabular">
       <span className="h-2 w-2 rounded-full bg-sea-glass" aria-hidden="true" />
       <span>v{version}</span>
       {label ? <span className="text-sea-glass">· {label}</span> : null}
@@ -234,48 +235,22 @@ export function VersionChip({
 }
 
 export function ReadinessBadge({ readiness }: { readiness: PlayerReadiness }) {
-  const map: Record<
-    PlayerReadiness,
-    { label: string; classes: string; icon: string }
-  > = {
-    NOT_CHECKED: {
-      label: "Readiness Not Checked",
-      classes: "border-slate/30 bg-parchment text-slate",
-      icon: "help",
-    },
-    READY: {
-      label: "Player Ready",
-      classes: "border-harbor-teal/45 bg-harbor-teal/10 text-harbor-teal",
-      icon: "check",
-    },
-    LEVEL_LOCKED: {
-      label: "Level Locked",
-      classes: "border-coral/70 bg-coral/10 text-ocean-ink",
-      icon: "lock",
-    },
-    QUEST_LOCKED: {
-      label: "Quest Locked",
-      classes: "border-brass/50 bg-brass/10 text-ocean-ink",
-      icon: "lock",
-    },
-    CURRENCY_SHORT: {
-      label: "Currency Short",
-      classes: "border-coral/70 bg-coral/10 text-ocean-ink",
-      icon: "warn",
-    },
-    BESTIARY_LOCKED: {
-      label: "Bestiary Locked",
-      classes: "border-brass/50 bg-brass/10 text-ocean-ink",
-      icon: "lock",
-    },
+  const { lang } = useLanguage();
+  const styleMap: Record<PlayerReadiness, { classes: string; icon: string }> = {
+    NOT_CHECKED: { classes: "border-slate/25 bg-parchment text-slate", icon: "help" },
+    READY: { classes: "border-harbor-teal/40 bg-harbor-teal/10 text-harbor-teal", icon: "check" },
+    LEVEL_LOCKED: { classes: "border-coral/60 bg-coral/10 text-ocean-ink", icon: "lock" },
+    QUEST_LOCKED: { classes: "border-brass/45 bg-brass/10 text-ocean-ink", icon: "lock" },
+    CURRENCY_SHORT: { classes: "border-coral/60 bg-coral/10 text-ocean-ink", icon: "warn" },
+    BESTIARY_LOCKED: { classes: "border-brass/45 bg-brass/10 text-ocean-ink", icon: "lock" },
   };
-  const meta = map[readiness];
+  const meta = styleMap[readiness];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs font-medium ${meta.classes}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${meta.classes}`}
     >
       <StatusIcon kind={meta.icon} />
-      <span>{meta.label}</span>
+      <span>{READINESS_LABELS[readiness][lang]}</span>
     </span>
   );
 }
