@@ -2,6 +2,14 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import type { GuestAccountData, GuestAccountPublic } from "@/lib/account-validation";
+import {
+  deleteLocalAccount,
+  getLocalSessionAccount,
+  loginLocalAccount,
+  logoutLocalAccount,
+  registerLocalAccount,
+  syncLocalAccountData,
+} from "@/lib/local-account-store";
 
 const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "").replace(/\/$/, "");
 
@@ -124,7 +132,11 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
           setAccount(json.account);
         }
       } catch {
-        if (active) setBackendStatus("static_only");
+        if (active) {
+          setBackendStatus("static_only");
+          const localAcc = getLocalSessionAccount();
+          if (localAcc) setAccount(localAcc);
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -150,11 +162,10 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         const ct = res.headers.get("content-type") ?? "";
         if (!ct.includes("application/json")) {
           setBackendStatus("static_only");
-          return {
-            ok: false,
-            errorVi: "Trang tĩnh hiện chưa kết nối Server Database.",
-            errorEn: "Static host has no active database server connected.",
-          };
+          const localRes = await registerLocalAccount(username, password, readLocalJournalData());
+          if (!localRes.ok) return localRes;
+          setAccount(localRes.account);
+          return { ok: true };
         }
         const json = (await res.json()) as {
           account?: GuestAccountPublic;
@@ -175,11 +186,11 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         if (json.storageMode) setStorageMode(json.storageMode);
         return { ok: true };
       } catch {
-        return {
-          ok: false,
-          errorVi: "Không kết nối được tới server database.",
-          errorEn: "Could not reach database server.",
-        };
+        setBackendStatus("static_only");
+        const localRes = await registerLocalAccount(username, password, readLocalJournalData());
+        if (!localRes.ok) return localRes;
+        setAccount(localRes.account);
+        return { ok: true };
       }
     },
     []
@@ -197,11 +208,11 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         const ct = res.headers.get("content-type") ?? "";
         if (!ct.includes("application/json")) {
           setBackendStatus("static_only");
-          return {
-            ok: false,
-            errorVi: "Trang tĩnh hiện chưa kết nối Server Database.",
-            errorEn: "Static host has no active database server connected.",
-          };
+          const localRes = await loginLocalAccount(username, password);
+          if (!localRes.ok) return localRes;
+          setAccount(localRes.account);
+          applyAccountDataToLocal(localRes.account.accountData);
+          return { ok: true };
         }
         const json = (await res.json()) as {
           account?: GuestAccountPublic;
@@ -223,11 +234,12 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         applyAccountDataToLocal(json.account.accountData);
         return { ok: true };
       } catch {
-        return {
-          ok: false,
-          errorVi: "Không kết nối được tới server database.",
-          errorEn: "Could not reach database server.",
-        };
+        setBackendStatus("static_only");
+        const localRes = await loginLocalAccount(username, password);
+        if (!localRes.ok) return localRes;
+        setAccount(localRes.account);
+        applyAccountDataToLocal(localRes.account.accountData);
+        return { ok: true };
       }
     },
     []
@@ -242,6 +254,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Ignore network errors
     }
+    logoutLocalAccount();
     setAccount(null);
   }, []);
 
@@ -256,6 +269,12 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       }
       try {
         const payload = overrideData ?? readLocalJournalData();
+        if (backendStatus === "static_only") {
+          const localRes = syncLocalAccountData(payload);
+          if (!localRes.ok) return localRes;
+          setAccount(localRes.account);
+          return { ok: true };
+        }
         const res = await fetch(`${API_BASE}/api/account/data`, {
           method: "PUT",
           credentials: "include",
@@ -277,17 +296,21 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         setAccount(json.account);
         return { ok: true };
       } catch {
-        return {
-          ok: false,
-          errorVi: "Lỗi mạng khi đồng bộ dữ liệu.",
-          errorEn: "Network error while syncing.",
-        };
+        const localRes = syncLocalAccountData(overrideData ?? readLocalJournalData());
+        if (!localRes.ok) return localRes;
+        setAccount(localRes.account);
+        return { ok: true };
       }
     },
-    [account]
+    [account, backendStatus]
   );
 
   const deleteAccount = useCallback(async (): Promise<AuthResult> => {
+    if (backendStatus === "static_only") {
+      deleteLocalAccount();
+      setAccount(null);
+      return { ok: true };
+    }
     try {
       const res = await fetch(`${API_BASE}/api/account`, {
         method: "DELETE",
@@ -303,13 +326,11 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       setAccount(null);
       return { ok: true };
     } catch {
-      return {
-        ok: false,
-        errorVi: "Lỗi kết nối server.",
-        errorEn: "Connection error.",
-      };
+      deleteLocalAccount();
+      setAccount(null);
+      return { ok: true };
     }
-  }, []);
+  }, [backendStatus]);
 
   // Debounced background sync when builds/quests/profile change while logged in
   useEffect(() => {
